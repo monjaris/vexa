@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+cd "$(dirname "$0")" || exit 1
+
+TEST="main"
+OS="linux"
+PLAT="x86_64"
+MODE="debug"  # or release
+
+
+if [[ "$1" == "rel" ]]; then
+    MODE="release"
+    shift
+fi
+copy_bin="./build/${OS}/${PLAT}/${MODE}/${TEST}"
+
+
+xmake config --toolchain=clang --mode="$MODE" -y
+xmake build -v -j"$(nproc)" "${TEST}" || exit $?
+
+./"${TEST}.${MODE}" "$@"
