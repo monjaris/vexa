@@ -16,3 +16,5 @@
 - time::now() returns time::Date but dev may need a different time::TimePoint specilization.
 
 - add default font to the framework
+
+- add line rendering methods to Renderer
