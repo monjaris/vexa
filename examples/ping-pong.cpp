@@ -83,7 +83,6 @@ public:
         else if (score_cpu >= scoreToWin)
         {
             log::print("Game OVER!");
-            // quitCores();
             std::exit(0);
         }
     }
@@ -164,7 +163,7 @@ public:
 
 int main(void)
 {
-    initCores(Core::VIDEO);
+    initVX(Subsys::VIDEO);
 
     constexpr auto dt = time::Millis{16.6f};
 
@@ -246,6 +245,4 @@ int main(void)
         );
     }
 
-    // quitCores();
-    return 0;
 }

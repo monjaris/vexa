@@ -3,7 +3,7 @@
 NAMESPACE_BEGIN(vexa)
 
 
-void _quitCores();
+void _quitSubsystems();
 
 
 namespace os
@@ -16,11 +16,11 @@ namespace os
 
 
 inline bool vx_init = false;
-inline Flags<Core> vx_subsystems;
+inline Flags<Subsys> vx_subsystems;
 inline time::Date vx_init_date;
 
-constexpr Core _toVexaCore(uint32 sdl_flag);
-constexpr uint32 _toSDLSubsys(Core sdl_flag);
+constexpr Subsys _toVexaSubsys(uint32 sdl_flag);
+constexpr uint32 _toSDLSubsys(Subsys sdl_flag);
 
 
 struct Importer {
@@ -30,22 +30,22 @@ struct Importer {
 
 struct Guard {
     ~Guard() {
-        _quitCores();
+        _quitSubsystems();
     }
 } guard;
 
 
-bool initCores(Core initial_subsystems) {
-    using enum Core;
+bool initVX(Subsys initial_subsystems) {
+    using enum Subsys;
 
     if (!vx_init) {
         vx_init = true;
         vx_subsystems = initial_subsystems;
         vx_init_date = time::now();
         log::info("Initializing vexa-{}", VX_VERSION);
-        // log::info("initCores(): working-directory: {}", os::cwd().data());
+        // log::info("initVX(): working-directory: {}", os::cwd().data());
 
-        using subsys_int = enum_t<Core>;
+        using subsys_int = enum_t<Subsys>;
         subsys_int subsys = _toSDLSubsys(vx_subsystems.value());
 
         if (subsys & CAST<subsys_int>(FONT)) {
@@ -59,14 +59,13 @@ bool initCores(Core initial_subsystems) {
 }
 
 
-void _quitCores() {
-    using enum Core;
+void _quitSubsystems() {
+    using enum Subsys;
 
     if (vx_init) {
         vx_init = false;
-        // log::info("quitCores(): uptime = {}s", Uptime().millis() / 1000.0);
 
-        using subsys_int = enum_t<Core>;
+        using subsys_int = enum_t<Subsys>;
         subsys_int subsys = _toSDLSubsys(vx_subsystems.value());
 
         if (subsys & CAST<subsys_int>(FONT)) {
@@ -102,8 +101,8 @@ VX_NODISCARD bool IsMouseCaptured() {
 
 
 
-constexpr Core M_toVexaCores(uint32 sdl_flag) {
-    using enum Core;
+constexpr Subsys M_toVexaSubsys(uint32 sdl_flag) {
+    using enum Subsys;
 
     switch (sdl_flag)
     {
@@ -120,8 +119,8 @@ constexpr Core M_toVexaCores(uint32 sdl_flag) {
     return NON_COMPAT;
 }
 
-constexpr uint32 _toSDLSubsys(Core subsys) {
-    using enum Core;
+constexpr uint32 _toSDLSubsys(Subsys subsys) {
+    using enum Subsys;
 
     switch (subsys)
     {

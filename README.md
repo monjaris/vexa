@@ -32,7 +32,7 @@ using namespace vexa;
 int main()
 {
     // Initialize Vexa
-    initCores(Core::VIDEO);
+    initVX(Subsys::VIDEO);
 
     // create a window with 1280x720 size and default renderer
     auto window = Window{}

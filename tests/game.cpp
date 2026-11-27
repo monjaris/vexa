@@ -4,7 +4,7 @@ using namespace vexa;
 
 int main()
 {
-    initCores(Core::VIDEO);
+    initVX(Subsys::VIDEO);
 
     auto window = Window{}
         .setSize({1280, 720})
@@ -38,5 +38,4 @@ int main()
         time::sleep(time::Millis{16.67});
     }
 
-    // quitCores();
 }

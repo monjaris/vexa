@@ -1,7 +1,5 @@
 # TODOs
 
-- rename vexa::initCores to vexa::initVX and vexa::Core to vexa::Subsys
-
 - add fmt() methods for Rect, Vec2, Vec2i, Vec2u, Triangle, Circle etc.
 
 - optimize Renderer::drawText() by using TTF_TextEngine instead of SDL_Texture

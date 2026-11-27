@@ -29,7 +29,7 @@ std::filesystem::path findProjectRoot()
 
 int main()
 {
-    vexa::initCores(Core::VIDEO | Core::FONT);
+    vexa::initVX(Subsys::VIDEO | Subsys::FONT);
 
     Window window = Window{}.setSize({1280, 720}).setRenderer({}).setResizable().create();
     Renderer& gfx = window.renderer();
@@ -95,5 +95,4 @@ int main()
         time::sleep(time::Millis{16.6});
     }
 
-    // quitCores();
 }

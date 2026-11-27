@@ -13,7 +13,7 @@ using namespace vexa;
 
 int main()
 {
-    initCores(Core::VIDEO);
+    initVX(Subsys::VIDEO);
 
     auto window = Window{}
         .setSize({1280, 720})

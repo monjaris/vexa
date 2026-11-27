@@ -9,10 +9,10 @@
 #include "os.hpp"
 #include "rng.hpp"
 
-
 NAMESPACE_BEGIN(vexa)
 
-enum class Core : uint16 {
+
+enum class Subsys : uint16 {
     NONE = 1 << 0,
     EVENT = 1 << 1,
     VIDEO = 1 << 2,
@@ -25,21 +25,28 @@ enum class Core : uint16 {
     FONT = 1 << 15
 };
 
-static constexpr auto NON_COMPAT = Core(-1);  // intentional overflow
+static constexpr auto NON_COMPAT = Subsys(-1);  // intentional overflow
 
 
-bool initCores(Core initial_subsystems);
-// void quitCores();
+// initializes vexa
+// this function does not have releaser method because an internal guard
+// handles memory cleanup automatically
+bool initVX(Subsys initial_subsystems);
 
+// set global mouse capture
 bool setMouseCaptured(bool yes);
-
-time::Date InitDate();
-time::Nanos Uptime();
+// whether global mouse capture is enabled
 bool IsMouseCaptured();
 
+// program's vexa initialization time point
+time::Date InitDate();
 
-// generate bit operators for Core enum
-GEN_BITOPS(Core, enum_t<Core>);
+// duration in nanoseconds of how much vexa is running
+time::Nanos Uptime();
+
+
+// generate bit operators for Subsys enum
+GEN_BITOPS(Subsys, enum_t<Subsys>);
 
 
 NAMESPACE_END(vexa)

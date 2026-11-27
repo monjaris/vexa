@@ -5,7 +5,7 @@ namespace vx = vexa;
 
 int main()
 {
-    vx::initCores(vx::Core::VIDEO);
+    vx::initVX(vx::Subsys::VIDEO);
     vx::Window::Cfg window_config;
     window_config.is_resizable = true;
     window_config.size = {1280, 720};
@@ -32,11 +32,10 @@ int main()
 
         gfx.start();
 
-        gfx.rectFill({100, 100, 100, 100}, vx::Color::RED);
+        gfx.rectFill(vx::Rect{100, 100, 100, 100}, vx::Color::RED);
 
         gfx.finish();
         vx::time::sleep(vx::time::Millis{16});
     }
 
-    // vx::quitCores();
 }

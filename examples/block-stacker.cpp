@@ -209,7 +209,6 @@ void place_piece(PieceType piece_type, char grid[20][10]){
 
     for (int block = 0; block < 4; block++){
         if (grid[current_piece.blocks[block].row][current_piece.blocks[block].column] == 1){
-            // vexa::quitCores();
             exit(0);
         }
         grid[current_piece.blocks[block].row][current_piece.blocks[block].column] = 1;
@@ -1013,7 +1012,7 @@ int main() {
     place_piece(random_piece, grid); // places a random piece
 
     // Initialize Vexa
-    initCores(Core::VIDEO);
+    initVX(Subsys::VIDEO);
 
     // create a window with 720x720 size and default renderer
     auto window = Window{}
@@ -1121,6 +1120,4 @@ int main() {
         time::sleep(time::Millis(frametime));
     }
 
-    // quit the engine
-    // vexa::quitCores();
 }

@@ -246,7 +246,7 @@ bool winCheck(std::vector<std::vector<Cell>>& board)
 
 int main()
 {
-    initCores(Core::VIDEO | Core::FONT);
+    initVX(Subsys::VIDEO | Subsys::FONT);
 
     auto window = Window{}
         .setSize({500, 500})

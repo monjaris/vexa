@@ -274,12 +274,12 @@ class Game {
 
 public:
   Game() {
-    initCores(Core::VIDEO);
+    initVX(Subsys::VIDEO);
     food.Respawn(snake);
   }
 
   ~Game() {
-    // quitCores();
+    // quitCores();  old api function, dont need it anymore
   }
 
   void Run() {

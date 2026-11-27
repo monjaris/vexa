@@ -4,7 +4,7 @@
 
 auto main() -> int
 {
-//     initCores(Core::VIDEO);
+//     initVX(Subsys::VIDEO);
 
 //     Window::Cfg window_cfg = {};
 //     Renderer::Cfg renderer_cfg = {};
@@ -65,5 +65,4 @@ auto main() -> int
 //         time::sleep(time::Millis{dt});
 //     }
 
-    // quitCores();
 }
