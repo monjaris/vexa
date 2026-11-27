@@ -113,6 +113,8 @@ extern "C" long write(int, const void*, unsigned long);
 
 #define VX_NODISCARD  [[nodiscard]]
 
+#define VX_FINLINE  [[gnu::always_inline]]
+
 #define LAUNDER($PTR) __builtin_launder($PTR);
 
 #define VX_STATIC_ERR($MESSAGE) static_assert(false, $MESSAGE)
