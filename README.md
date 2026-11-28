@@ -19,8 +19,8 @@ Windowing, events, 2D/3D rendering, timing. Opinionated API, low boilerplate.
 ./build.sh              # release
 ```
 
-SDL3 is compiled from vendor/SDL3 into a static library and linked into libvexa.so.
-You do not need a system SDL3 package.
+SDL3 and it's satelites are built and statically linked to vexa.
+You do not need system SDL3 package.
 
 Minimal example
 
@@ -77,7 +77,6 @@ note: If you want to publish, fork the repo and do the same steps then make a PR
 # Layout
 - `include/vexa/`       public headers
 - `src/`                       sources files
-- `vendor/`                vendored code
 - `scripts/`                 xmake related scripts
 
 # License (MIT)
