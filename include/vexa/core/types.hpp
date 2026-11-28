@@ -102,3 +102,9 @@ concept FloatConcept = (
     is_any_same_t<FloatT, fp32, fp64>
 );
 
+
+template<typename NumericT>
+concept NumericConcept = (
+    IntConcept<NumericT> || UintConcept<NumericT> || FloatConcept<NumericT>
+);
+
