@@ -11,11 +11,24 @@ if is_mode("debug") then
 end
 
 
+option("lib")
+    set_values("shared", "static")
+    set_default("shared")
+    set_description("whether vexa should be compiled as shared or static library")
+option_end()
+
+
+option("system")
+    set_default(false)
+    set_description("whether vexa should depend on system's shared sdl3 & sdl3-ttf")
+option_end()
+
+
 --- DEPS
+add_requires("libsdl3", {system = get_config("system")})
+add_requires("libsdl3_ttf", {system = get_config("system")})
 add_repositories("mj-xrepo https://github.com/monjaris/mj-xrepo")
 add_requires("tiny-fmt", {public = true})
-add_requires("libsdl3")
-add_requires("libsdl3_ttf")
 
 --- CONFIG
 add_rules("mode.debug", "mode.release");
@@ -25,23 +38,15 @@ add_rules("plugin.compile_commands.autoupdate")
 set_languages("c++23")
 add_includedirs("include/", {public = true})
 add_cxxflags(
-    "-fno-exceptions", "-fno-rtti",
-    "-Wno-sequence-point"
+    "-fno-exceptions", "-fno-rtti"
 )
 
--- whether vexa should be compiled as shared or static library
-option("lib")
-    set_default("shared")
-    set_values("shared", "static")
-    set_showmenu(true)
-option_end()
 
 -- copy targets' output file to the project root with a .(mode) suffix
 after_build(function(target)
     local out = target:filename() .. "." .. get_config("mode")
     os.cp(target:targetfile(), "$(projectdir)/" .. out)
 end)
-
 
 
 --- TARGETS
@@ -54,9 +59,9 @@ target("vexa")
     add_files("src/renderer_backend/sdl/gfx.cpp")
     add_headerfiles("include/(vexa/**.hpp)")
 
-    add_packages("tiny-fmt", {public = true, system = false})
-    add_packages("libsdl3", {system = false})
-    add_packages("libsdl3_ttf", {system = false})
+    add_packages("tiny-fmt", {public = true})
+    add_packages("libsdl3")
+    add_packages("libsdl3_ttf")
     add_shflags("-Wl,--no-undefined")
 
     after_build(function(target)
