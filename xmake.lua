@@ -2,7 +2,7 @@
 if is_mode("debug") then
     add_cxxflags(
         "-Wall", "-Wextra",
-        "-Wuninitialized", "-Werror=uninitialized",
+        "-Wuninitialized", "-Werror=uninitialized", "-Werror=return-type",
         "-Wno-unused-parameter",
         "-Wno-unused-function",
         "-Wno-unused-variable",
