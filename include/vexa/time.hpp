@@ -69,7 +69,7 @@ public:
     explicit constexpr Duration(ValueT amount): m_nanos(amount * t_ratio) {}
 
     // factory ctor
-    static constexpr Duration fromNanos(uint64 nanos) { return Duration{nullptr, nanos}; }
+    static constexpr Duration FromNanos(ValueT nanos) { return Duration{nullptr, nanos}; }
 
     // { +=, -=, +, - } operators for <Duration>s
     constexpr Duration& operator+= (const Duration& duration) {
@@ -115,16 +115,18 @@ public:
 
     // main ctor
     template<DurationConcept DurationT>
-    constexpr TimePoint(DurationT dur_since_epoch): m_since_epoch(dur_since_epoch) {}
+    constexpr TimePoint(DurationT dur_since_epoch)
+        : m_since_epoch(DurationType::FromNanos(dur_since_epoch.nanos()))
+    {}
 
     // { +=, -=, +, - } operators
     // <Date> += <DurationT>
-    constexpr TimePoint& operator+= (DurationT duration) const {
+    constexpr TimePoint& operator+= (DurationT duration) {
         m_since_epoch += duration;
         return *this;
     }
     // <Date> -= <DurationT>
-    constexpr TimePoint& operator-= (DurationT duration) const {
+    constexpr TimePoint& operator-= (DurationT duration) {
         m_since_epoch -= duration;
         return *this;
     }
@@ -147,7 +149,12 @@ public:
     }
 
     DurationT elapsed() const {
-        return internal::impl_now_nanos() - m_since_epoch;
+        using DurValT = DurationT::ValueT;
+
+        return DurationT::FromNanos(
+            CAST<DurValT>(internal::impl_now_nanos().nanos())
+            - CAST<DurValT>(m_since_epoch.nanos())
+        );
     }
 };
 
@@ -156,7 +163,7 @@ public:
 
 template<DurationConcept DurationT>
 void sleep(DurationT duration) {
-    internal::impl_sleep_nanos(duration.amount());
+    internal::impl_sleep_nanos(duration.nanos());
 }
 
 
