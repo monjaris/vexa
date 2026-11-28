@@ -7,15 +7,13 @@ NAMESPACE_BEGIN(vexa::time)
 namespace chrono = std::chrono;
 
 
-void sleep(Nanos ns) {
-    std::this_thread::sleep_for(chrono::nanoseconds{ns.amount()});
+void internal::impl_sleep_nanos(uint64 n) {
+    std::this_thread::sleep_for(chrono::nanoseconds{n});
 }
 
-Date now() {
-    Date date;
-    auto now_ns = chrono::steady_clock::now().time_since_epoch().count();
-    date = Date{Nanos{now_ns}};
-    return date;
+
+Nanos internal::impl_now_nanos() {
+    return Nanos{std::chrono::steady_clock::now().time_since_epoch().count()};
 }
 
 

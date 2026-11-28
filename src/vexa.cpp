@@ -41,7 +41,7 @@ bool initVX(Subsys initial_subsystems) {
     if (!vx_init) {
         vx_init = true;
         vx_subsystems = initial_subsystems;
-        vx_init_date = time::now();
+        vx_init_date = time::now<time::Date>();
         log::info("Initializing vexa-{}", VX_VERSION);
         // log::info("initVX(): working-directory: {}", os::cwd().data());
 

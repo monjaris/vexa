@@ -3,54 +3,62 @@
 NAMESPACE_BEGIN(vexa::time)
 
 
-// Duration and variants
-template<typename ValueT, uint64> requires std::is_arithmetic_v<ValueT>
+template<class T> concept DurationConcept = (
+    requires { typename T::vexa_time_Duration; }
+);
+
+template<class T> concept TimePointConcept = (
+    requires { typename T::vexa_time_TimePoint; }
+);
+
+
+
+template<typename ValueType, uint64 t_ratio>
+requires (NumericConcept<ValueType> && t_ratio > 0)
 class VX_NODISCARD Duration;
+
+
+template<class DurationType>
+class VX_NODISCARD TimePoint;
+
+
+
 using Nanos = Duration<int64, 1lu>;
 using Micros = Duration<int64, 1'000lu>;
 using Millis = Duration<fp64, 1'000'000lu>;
 using Seconds = Duration<fp64, 1'000'000'000lu>;
 
-// Concepts
-template<typename T>
-struct is_duration : std::false_type {};
 
-template<typename ValueT, uint64 Scale>
-struct is_duration<Duration<ValueT, Scale>> : std::true_type {};
-
-template<typename T>
-inline constexpr bool is_duration_v = is_duration<std::decay_t<T>>::value;
-
-template<typename T>
-concept DurationConcept = is_duration_v<T>;
-
-
-
-// Date (time point)
-template<DurationConcept> class VX_NODISCARD TimePoint;
 using Date = TimePoint<Nanos>;
 using LongDate = TimePoint<Millis>;
 
 
-// function declarations
-void sleep(Nanos amount);
-template<DurationConcept DurationT> void sleep(DurationT amount);
-Date now();
 
+namespace internal {
+    extern void impl_sleep_nanos(uint64 n);
+
+    // @class TimePoint::elapsed somehow needs to get the current time
+    extern Nanos impl_now_nanos();
+};
 
 
 
 // @arg ValueT - the underlying type to store duration as nanoseconds
 // @arg t_ratio - nano:1, micro:1000, etc.
 template<typename ValueType, uint64 t_ratio>
-requires std::is_arithmetic_v<ValueType>
+requires (NumericConcept<ValueType> && t_ratio > 0)
 class VX_NODISCARD Duration
 {
     ValueType m_nanos = 0;
 
-    Duration([[maybe_unused]] nullptrT null, ValueType nanos): m_nanos(nanos) {}
+    constexpr Duration([[maybe_unused]] nullptrT, ValueType nanos)
+        : m_nanos(nanos)
+    {}
 
 public:
+    // tag type to hint DurationConcept
+    using vexa_time_Duration = void;
+
     using ValueT = ValueType;
     static constexpr auto RATIO = t_ratio;
 
@@ -59,6 +67,9 @@ public:
 
     // explicit ctor
     explicit constexpr Duration(ValueT amount): m_nanos(amount * t_ratio) {}
+
+    // factory ctor
+    static constexpr Duration fromNanos(uint64 nanos) { return Duration{nullptr, nanos}; }
 
     // { +=, -=, +, - } operators for <Duration>s
     constexpr Duration& operator+= (const Duration& duration) {
@@ -86,9 +97,12 @@ public:
 
 
 
-template<DurationConcept DurationType>
-class TimePoint {
+template<class DurationType>
+class VX_NODISCARD TimePoint {
 public:
+    // tag type to hint DurationConcept
+    using vexa_time_TimePoint = void;
+
     using DurationT = DurationType;
 
 private:
@@ -105,45 +119,50 @@ public:
 
     // { +=, -=, +, - } operators
     // <Date> += <DurationT>
-    constexpr TimePoint& operator+= (DurationT duration) {
+    constexpr TimePoint& operator+= (DurationT duration) const {
         m_since_epoch += duration;
         return *this;
     }
     // <Date> -= <DurationT>
-    constexpr TimePoint& operator-= (DurationT duration) {
+    constexpr TimePoint& operator-= (DurationT duration) const {
         m_since_epoch -= duration;
         return *this;
     }
     // <Date> + <DurationT>
-    constexpr TimePoint operator+ (DurationT duration) {
+    constexpr TimePoint operator+ (DurationT duration) const {
         return {m_since_epoch + duration};
     }
     // <Date> - <DurationT>
-    constexpr TimePoint operator- (DurationT duration) {
+    constexpr TimePoint operator- (DurationT duration) const {
         return {m_since_epoch - duration};
     }
     // <Date> - <Date>
-    constexpr DurationT operator- (const TimePoint& other) {
+    constexpr DurationT operator- (const TimePoint& other) const {
         return DurationT{m_since_epoch - other.m_since_epoch};
     }
 
 
-    const DurationT& sinceEpoch() {
+    const DurationT& sinceEpoch() const {
         return m_since_epoch;
     }
 
-    DurationT elapsed() {
-        return DurationT{now().m_since_epoch.nanos() - m_since_epoch.nanos()};
+    DurationT elapsed() const {
+        return internal::impl_now_nanos() - m_since_epoch;
     }
 };
 
 
 
 
-
 template<DurationConcept DurationT>
-void sleep(DurationT amount) {
-    sleep(Nanos{static_cast<int64>(amount.nanos())});
+void sleep(DurationT duration) {
+    internal::impl_sleep_nanos(duration.amount());
+}
+
+
+template<TimePointConcept TimePointT = Date>
+TimePointT now() {
+    return TimePointT{internal::impl_now_nanos()};
 }
 
 
