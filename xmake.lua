@@ -27,6 +27,7 @@ option_end()
 --- DEPS
 add_requires("libsdl3", {system = get_config("system")})
 add_requires("libsdl3_ttf", {system = get_config("system")})
+
 add_repositories("mj-xrepo https://github.com/monjaris/mj-xrepo")
 add_requires("tiny-fmt", {public = true})
 
@@ -52,7 +53,7 @@ end)
 --- TARGETS
 target("vexa")
     set_kind(get_config("lib"))
-    set_version("0.4.0")
+    set_version("0.4.5")
     set_languages("c++23")
 
     add_files("src/*.cpp")

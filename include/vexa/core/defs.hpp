@@ -1,6 +1,6 @@
 #pragma once
 
-#define VX_VERSION "v0.4.0"
+#define VX_VERSION "v0.4.5"
 
 
 namespace vexa {
