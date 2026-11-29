@@ -1,6 +1,9 @@
 #pragma once
 
-#define VX_VERSION "v0.4.5"
+
+#if !defined VX_VERSION
+#   warning "Vexa version string should get acquired from xmake configuration"
+#endif
 
 
 namespace vexa {

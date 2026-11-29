@@ -1,4 +1,22 @@
 --- SETUP
+local VX_VERSION = "0.5.0"
+
+set_project("vexa")
+set_version(VX_VERSION)
+
+
+option("lib")
+    set_values("shared", "static")
+    set_default("shared")
+    set_description("whether vexa should be compiled as shared or static library")
+option_end()
+
+option("system")
+    set_default(false)
+    set_description("whether vexa should depend on system's shared sdl3 & sdl3-ttf")
+option_end()
+
+
 if is_mode("debug") then
     add_cxxflags(
         "-Wall", "-Wextra",
@@ -9,19 +27,6 @@ if is_mode("debug") then
         "-Wno-unused-const-variable"
     )
 end
-
-
-option("lib")
-    set_values("shared", "static")
-    set_default("shared")
-    set_description("whether vexa should be compiled as shared or static library")
-option_end()
-
-
-option("system")
-    set_default(false)
-    set_description("whether vexa should depend on system's shared sdl3 & sdl3-ttf")
-option_end()
 
 
 --- DEPS
@@ -53,8 +58,8 @@ end)
 --- TARGETS
 target("vexa")
     set_kind(get_config("lib"))
-    set_version("0.4.5")
     set_languages("c++23")
+    add_defines('VX_VERSION="'..VX_VERSION..'"', {public = true})
 
     add_files("src/*.cpp")
     add_files("src/renderer_backend/sdl/gfx.cpp")
