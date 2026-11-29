@@ -218,8 +218,8 @@ void This::drawTexture(const Texture& texture, Vec2 pos, Color color)
 // overload again
 void This::drawTexture(const Texture& texture, Rect src, Rect dest)
 {
-    SDL_FRect src_rect = {src.pos.x, src.pos.x, src.size.y, src.size.y};
-    SDL_FRect dest_rect = {dest.pos.x, dest.pos.x, dest.size.y, dest.size.y};
+    SDL_FRect src_rect = {src.pos.x, src.pos.y, src.size.x, src.size.y};
+    SDL_FRect dest_rect = {dest.pos.x, dest.pos.y, dest.size.x, dest.size.y};
 
     SDL_RenderTexture(
         impl->m_renderer, CAST<SDL_Texture*>(texture.m.texture),
