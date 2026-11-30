@@ -8,7 +8,6 @@ Windowing, events, 2D/3D rendering, timing. Opinionated API, low boilerplate.
 
 - C++23 compiler (clang/gcc)
 - [xmake](https://xmake.io)
-- CMake + Ninja (used only to build vendored code)
 
 - thats all!
 
