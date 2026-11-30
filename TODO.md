@@ -6,6 +6,8 @@
 
 - add fmt() methods for Rect, Vec2, Vec2i, Vec2u, Triangle, Circle etc.
 
+- add -Wsequence-point warning ignore pragma to the event module's relevant place
+
 - optimize Renderer::drawText() by using TTF_TextEngine instead of SDL_Texture
 
 - try eliminating these headers from public API:
