@@ -1,12 +1,14 @@
 # TODOs
 
+- add -Wsequence-point warning ignore pragma to the event module's relevant place
+
+- fix client warning caused by xmake's version attachment
+
 - add resize and rotation methods in Image
 
 - add Renderer::drawTexture() overload to be able to draw textures with specific rotation
 
 - add fmt() methods for Rect, Vec2, Vec2i, Vec2u, Triangle, Circle etc.
-
-- add -Wsequence-point warning ignore pragma to the event module's relevant place
 
 - optimize Renderer::drawText() by using TTF_TextEngine instead of SDL_Texture
 
