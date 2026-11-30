@@ -192,7 +192,7 @@ This::Event() {
     m.text.date = m.text_edit.date = m.text_edit_candids.date =
     m.mouse.date = m.mouse_device.date = m.mouse_motion.date = m.mouse_wheel.date =
     m.joystick_device.date = m.joystick_axis.date = m.joystick_ball.date =
-    m.joystick_ball.date = m.joystick_button.date = m.joystick_battery.date =
+    m.joystick_button.date = m.joystick_battery.date =
     m.gamepad_device.date = m.gamepad_axis.date = m.gamepad_button.date =
     m.gamepad_touchpad.date = m.gamepad_sensor.date =
     m.touch_finger.date = m.touch_pinch.date = m.touch_pen.date = m.touch_proximity.date =
@@ -200,14 +200,13 @@ This::Event() {
     m.window.date = m.renderer.date = m.sensor.date = m.display.date =
     m.clipboard.date = m.extern_drop.date = m.audio_device.date = m.camera_device.date =
     m.quit_ev.date = m.custom_ev.date
-        =
-            m_date.sinceEpoch().millis();
+        = m_date.sinceEpoch().millis();
 
     m.kb.type = m.kb_device.type =
     m.text.type = m.text_edit.type = m.text_edit_candids.type =
     m.mouse.type = m.mouse_device.type = m.mouse_motion.type = m.mouse_wheel.type =
     m.joystick_device.type = m.joystick_axis.type = m.joystick_ball.type =
-    m.joystick_ball.type = m.joystick_button.type = m.joystick_battery.type =
+    m.joystick_button.type = m.joystick_battery.type =
     m.gamepad_device.type = m.gamepad_axis.type = m.gamepad_button.type =
     m.gamepad_touchpad.type = m.gamepad_sensor.type =
     m.touch_finger.type = m.touch_pinch.type = m.touch_pen.type = m.touch_proximity.type =
@@ -215,9 +214,9 @@ This::Event() {
     m.window.type = m.renderer.type = m.sensor.type = m.display.type =
     m.clipboard.type = m.extern_drop.type = m.audio_device.type = m.camera_device.type =
     m.quit_ev.type = m.custom_ev.type
-        =
-            m_type;
+        = m_type;
 }
+
 
 
 // set all default
