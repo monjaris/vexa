@@ -1,5 +1,5 @@
 --- SETUP
-local VX_VERSION = "0.5.0"
+local VX_VERSION = "0.4.0"
 
 set_project("vexa")
 set_version(VX_VERSION)
