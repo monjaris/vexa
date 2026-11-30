@@ -1,17 +1,10 @@
 #pragma once
 
-
-#if !defined VX_VERSION
-#   warning "Vexa version string should get acquired from xmake configuration"
-#endif
-
-
 namespace vexa {
     inline namespace types {
         #include "types.hpp"
     }
 }
-
 
 
 #define NAMESPACE_BEGIN($NAME) namespace $NAME {
