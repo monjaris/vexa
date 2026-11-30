@@ -1,9 +1,12 @@
 #include <SDL3/SDL.h>
 #include "vexa/core/log.hpp"
 #include "vexa/Texture.hpp"
-NAMESPACE_BEGIN(vexa)
+VX_NAMESPACE_BEGIN(vexa)
 
 #define EXTERN_CAST($OBJ) (static_cast<SDL_Texture*>($OBJ))
+
+#define FN_ERR($MSG, ...) VX_FMT_FN_ERR(Texture, $MSG __VA_OPT__(,) __VA_ARGS__)
+
 
 using This = Texture;
 
@@ -25,13 +28,14 @@ Texture& This::operator= (Texture&& other) {
 
 Texture This::M_Load(void* renderer_ptr, Image& image) {
     SDL_Texture* texture_handle = SDL_CreateTextureFromSurface(
-        CAST<SDL_Renderer*>(renderer_ptr), CAST<SDL_Surface*>(image.ptr())
+        VX_CAST<SDL_Renderer*>(renderer_ptr), VX_CAST<SDL_Surface*>(image.data())
     );
     Texture build;
 
     if (texture_handle == nullptr) {
-        log::error(This::MSG_LOAD_FAIL, image.path());
-    } else {
+        FN_ERR("Failed to create a texture from image [&={}]", image.data());
+    }
+    else {
         build.m.is_loaded = true;
         build.m.id = ++M_id_counter;
     }
@@ -61,8 +65,8 @@ const char* This::path() const {
 
 Vec2 This::size() const {
     return {
-        CAST<fp32>(EXTERN_CAST(m.texture)->w),
-        CAST<fp32>(EXTERN_CAST(m.texture)->h)
+        VX_CAST<fp32>(EXTERN_CAST(m.texture)->w),
+        VX_CAST<fp32>(EXTERN_CAST(m.texture)->h)
     };
 }
 
@@ -74,4 +78,4 @@ This::~Texture() {
 
 #undef EXTERN_CAST
 
-NAMESPACE_END(vexa)
+VX_NAMESPACE_END(vexa)

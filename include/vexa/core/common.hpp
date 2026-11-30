@@ -11,7 +11,7 @@
 #include "vexa/core/Key.hpp"
 #include "vexa/core/MouseBtn.hpp"
 #include "vexa/core/Angle.hpp"
-NAMESPACE_BEGIN(vexa)
+VX_NAMESPACE_BEGIN(vexa)
 
 
 template<class StdContainerType>
@@ -83,4 +83,4 @@ bool contains(T cont, typename T::ValueT elem) {
 
 
 
-NAMESPACE_END(vexa)
+VX_NAMESPACE_END(vexa)

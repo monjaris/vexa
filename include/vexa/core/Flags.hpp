@@ -1,6 +1,6 @@
 #pragma once
 #include "defs.hpp"
-NAMESPACE_BEGIN(vexa)
+VX_NAMESPACE_BEGIN(vexa)
 
 
 
@@ -26,7 +26,7 @@ public:
         return m_value;
     }
     VX_NODISCARD constexpr EnumT intValue() const {
-        return CAST<enum_t<ValueT>>(m_value);
+        return VX_CAST<enum_t<ValueT>>(m_value);
     }
 
     //  has/has-not  //
@@ -71,4 +71,4 @@ public:
 
 
 
-NAMESPACE_END(vexa)
+VX_NAMESPACE_END(vexa)

@@ -1,9 +1,9 @@
 #pragma once
 #include "defs.hpp"
-NAMESPACE_BEGIN(vexa)
+VX_NAMESPACE_BEGIN(vexa)
 
 template<class EnumType>
-inline constexpr usize enum_len = CAST<usize>(EnumType::COUNT);
+inline constexpr usize enum_len = VX_CAST<usize>(EnumType::COUNT);
 
 VX_NODISCARD constexpr usize cstrLen(const char8* cstr) {
     usize n = 0; while (*cstr++ != '\0') ++n;
@@ -53,4 +53,4 @@ constexpr bool isCstrEqu(const char* str1, const char* str2) {
 
 
 
-NAMESPACE_END(vexa)
+VX_NAMESPACE_END(vexa)

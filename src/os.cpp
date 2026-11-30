@@ -16,7 +16,7 @@
 #endif
 
 
-NAMESPACE_BEGIN(vexa::os)
+VX_NAMESPACE_BEGIN(vexa::os)
 
 
 [[noreturn]] void exitProcess(int exit_code) {
@@ -56,4 +56,4 @@ StrBuf<FS_PATH_MAX> homeDir() {
 }
 
 
-NAMESPACE_END(vexa::os)
+VX_NAMESPACE_END(vexa::os)

@@ -1,7 +1,7 @@
 #pragma once
 #include "vexa/core/StaticPimpl.hpp"
 #include "Renderer.hpp"
-NAMESPACE_BEGIN(vexa)
+VX_NAMESPACE_BEGIN(vexa)
 
 class VX_NODISCARD Window
 {
@@ -85,7 +85,6 @@ private:
     using mWindowFlags = uint64;
     //
     static mWindowFlags m_getActiveFlags(mWindowPtr win);
-
 
 
     // wrap SDL function that takes extra arguments after the window pointer
@@ -181,7 +180,7 @@ enum Window::Trait : uint64 {
 };
 
 
-GEN_BITOPS(Window::Trait, enum_t<Window::Trait>);
+VX_GEN_BITOPS(Window::Trait, enum_t<Window::Trait>);
 
 
-NAMESPACE_END(vexa)
+VX_NAMESPACE_END(vexa)

@@ -3,9 +3,10 @@
 #include <tinyfmt/tfmt.hpp>
 #include "defs.hpp"
 #include "memory.hpp"
+VX_NAMESPACE_BEGIN(vexa::log)
 
-NAMESPACE_BEGIN(vexa)
-NAMESPACE_BEGIN(log)
+#define VX_FMT_FN_ERR($TYPE, $MSG, ...) \
+    VX_FMT_FN_LOG_ERR(log::error, $TYPE, $MSG __VA_OPT__(,) __VA_ARGS__)
 
 
 namespace internal {
@@ -85,5 +86,4 @@ inline void fatal(tfmt::format_string<Args...> fmt, Args&&... args) {
 }
 
 
-NAMESPACE_END(log)
-NAMESPACE_END(vexa)
+VX_NAMESPACE_END(vexa::log)

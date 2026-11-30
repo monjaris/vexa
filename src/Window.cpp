@@ -1,6 +1,6 @@
 #include <SDL3/SDL.h>
 #include "vexa/Window.hpp"
-NAMESPACE_BEGIN(vexa)
+VX_NAMESPACE_BEGIN(vexa)
 
 #define FN "Window::{}(): "
 
@@ -30,7 +30,7 @@ NAMESPACE_BEGIN(vexa)
 using This = Window;
 
 
-NAMESPACE_BEGIN()
+VX_NAMESPACE_BEGIN()
 using enum Window::Trait;
 
 struct TraitMap {
@@ -68,7 +68,7 @@ static constexpr TraitMap flag_maps[] = {
     { EXTERN, SDL_WINDOW_EXTERNAL },
 };
 
-NAMESPACE_END()
+VX_NAMESPACE_END()
 
 
 
@@ -183,7 +183,7 @@ consteval inline uint64 This::M_ToSDL3WindowFlag() {
 uint64 This::M_ToSDL3WindowFlagRuntime(uint64 traits) {
     uint64 sdl_flags = 0;
     for (const auto& m : flag_maps) {
-        if (traits & static_cast<uint64>(m.trait)) sdl_flags |= m.flag;
+        if (traits & VX_CAST<uint64>(m.trait)) sdl_flags |= m.flag;
     }
     return sdl_flags;
 }
@@ -435,12 +435,12 @@ Window& This::setIcon(const char* image_path) {
 
     if (m->m_window && m->window_exists) {
         auto image = Image::Load(image_path);
-        IF_THEN(image.ptr() == nullptr,
+        IF_THEN(image.data() == nullptr,
             log::error("Window::setIcon(): failed to load icon from '{}'", image_path);
             return *this;
         )
 
-        IF_THEN(SDL_SetWindowIcon(m->m_window, CAST<SDL_Surface*>(image.ptr())) == false,
+        IF_THEN(SDL_SetWindowIcon(m->m_window, VX_CAST<SDL_Surface*>(image.data())) == false,
             log::error("Window::setIcon(): failed to set icon from '{}': {}", image_path, SDL_GetError());
         )
     }
@@ -525,4 +525,4 @@ Window& This::setMouseRelative(bool yes) {
 
 
 
-NAMESPACE_END(vexa)
+VX_NAMESPACE_END(vexa)

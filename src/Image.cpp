@@ -1,9 +1,12 @@
 #include <SDL3/SDL.h>
 #include "vexa/core/log.hpp"
 #include "vexa/Image.hpp"
-NAMESPACE_BEGIN(vexa)
+VX_NAMESPACE_BEGIN(vexa)
 
 #define EXTERN_CAST($OBJ) (static_cast<SDL_Surface*>($OBJ))
+
+#define FN_ERR($MSG, ...) VX_FMT_FN_ERR(Image, $MSG __VA_OPT__(,) __VA_ARGS__)
+
 
 using This = Image;
 
@@ -13,15 +16,13 @@ This::~Image() {
     Unload(RefMut{*this});
 }
 
-This::Image(Image&& other)
-    : m(other.m)
-{
+This::Image(Image&& other) : m(other.m) {
     other.m = {};
 }
 
 Image& This::operator= (Image&& other) {
     if (this != address(other)) {
-        if (m.is_loaded) SDL_DestroySurface(EXTERN_CAST(m.image));
+        if (m.surface) SDL_DestroySurface(EXTERN_CAST(m.surface));
         m = other.m;
         other.m = {};
     }
@@ -32,11 +33,10 @@ Image& This::operator= (Image&& other) {
 Image This::Load(const char* path) {
     Image build = {};
 
-    build.m.image = SDL_LoadSurface(path);
-    if (build.m.image == nullptr) {
+    build.m.surface = SDL_LoadSurface(path);
+    if (build.m.surface == nullptr) {
         log::error(This::MSG_LOAD_FAIL_PATH, path);
     } else {
-        build.m.is_loaded = true;
         build.m.path = path;
     }
 
@@ -45,8 +45,8 @@ Image This::Load(const char* path) {
 
 
 void This::Unload(RefMut<Image> image_ref) {
-    if (image_ref.get().m.is_loaded) {
-        SDL_DestroySurface(EXTERN_CAST(image_ref.get().m.image));
+    if (image_ref.get().m.surface) {
+        SDL_DestroySurface(EXTERN_CAST(image_ref.get().m.surface));
     }
 
     image_ref.get().m = {};
@@ -55,28 +55,92 @@ void This::Unload(RefMut<Image> image_ref) {
 
 bool This::operator== (const Image& other) const {
     return (
-        m.image == other.m.image &&
+        m.surface == other.m.surface &&
         m.path == other.m.path
     );
 }
 
-void* This::ptr() {
-    return m.image;
-}
 
-Vec2i This::size() {
-    return {
-        EXTERN_CAST(m.image)->w,
-        EXTERN_CAST(m.image)->h
-    };
+void This::m_check() {
+    if IS_NULL(m.surface) {
+        FN_ERR("{}", MSG_NULL_RESOURCE);
+    }
 }
 
 
-const char* This::path() {
+void* This::data() {
+    return m.surface;
+}
+
+
+const char* This::path() const {
     return m.path;
 }
 
 
+Vec2i This::size() const {
+    return {
+        EXTERN_CAST(m.surface)->w,
+        EXTERN_CAST(m.surface)->h
+    };
+}
+
+
+int32 This::pitch() const {
+    if IS_NULL(m.surface) {
+        FN_ERR("{}", MSG_NULL_RESOURCE);
+    }
+
+    return EXTERN_CAST(m.surface)->pitch;
+}
+
+
+bool This::resize(Vec2i new_size, Resize resize_mode) {
+    if IS_NULL(m.surface) {
+        FN_ERR("{}", MSG_NULL_RESOURCE);
+    }
+
+    SDL_Surface* new_surface = SDL_ScaleSurface(
+        EXTERN_CAST(m.surface),
+        new_size.x, new_size.y,
+        enum_conv<SDL_ScaleMode>(resize_mode)
+    );
+
+    if IS_NULL(new_surface) {
+        FN_ERR("Failed to resize the image [&={}]", this->data());
+        return false;
+    }
+
+    SDL_DestroySurface(EXTERN_CAST(m.surface));
+    m.surface = new_surface;
+
+    return true;
+}
+
+
+bool This::rotate(Angle angle) {
+    if IS_NULL(m.surface) {
+        FN_ERR("{}", MSG_NULL_RESOURCE);
+    }
+
+    SDL_Surface* new_surface = SDL_RotateSurface(
+        EXTERN_CAST(m.surface),
+        angle.radians()
+    );
+
+    if IS_NULL(new_surface) {
+        FN_ERR("Failed to rotate the image [&={}]", this->data());
+        return false;
+    }
+
+    SDL_DestroySurface(EXTERN_CAST(m.surface));
+    m.surface = new_surface;
+
+    return true;
+}
+
+
+
 #undef EXTERN_CAST
 
-NAMESPACE_END(vexa)
+VX_NAMESPACE_END(vexa)

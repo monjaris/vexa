@@ -1,7 +1,7 @@
 #include <SDL3/SDL.h>
 #include <algorithm>
 #include "vexa/Event.hpp"
-NAMESPACE_BEGIN(vexa)
+VX_NAMESPACE_BEGIN(vexa)
 
 // store global event object without PIMPL
 namespace internal {
@@ -249,20 +249,20 @@ void This::M_Fill(Event& ev, enum_t<Type> ev_type, uint64 ev_date) {
     switch (ev.m_type)
     {
         //  KEYBOARD  //
-        CASE_OR (KEY_DOWN, KEY_UP): {
+        VX_CASE_OR (KEY_DOWN, KEY_UP): {
             ev.m.kb = KB::Input {
                 {Type{ev_type}, ev_date},
                 i::event.key.which,
                 i::event.key.windowID,
-                CAST<Key>(i::event.key.scancode),
-                CAST<Keycode>(i::event.key.key),
-                CAST<KeyMod>(i::event.key.mod),
+                VX_CAST<Key>(i::event.key.scancode),
+                VX_CAST<Keycode>(i::event.key.key),
+                VX_CAST<KeyMod>(i::event.key.mod),
                 i::event.key.repeat
             };
 
             break;
         }
-        CASE_OR(KEYBOARD_ADDED, KEYBOARD_REMOVED): {
+        VX_CASE_OR(KEYBOARD_ADDED, KEYBOARD_REMOVED): {
             ev.m.kb_device = KB::Device {
                 {Type{ev_type}, ev_date},
                 i::event.kdevice.which
@@ -296,7 +296,7 @@ void This::M_Fill(Event& ev, enum_t<Type> ev_type, uint64 ev_date) {
                 i::event.edit_candidates.candidates,
                 i::event.edit_candidates.num_candidates,
                 i::event.edit_candidates.selected_candidate,
-                static_cast<bool>(i::event.edit_candidates.horizontal)
+                VX_CAST<bool>(i::event.edit_candidates.horizontal)
             };
             break;
         }
@@ -313,7 +313,7 @@ void This::M_Fill(Event& ev, enum_t<Type> ev_type, uint64 ev_date) {
             };
             break;
         }
-        CASE_OR(MOUSE_BUTTON_DOWN, MOUSE_BUTTON_UP): {
+        VX_CASE_OR(MOUSE_BUTTON_DOWN, MOUSE_BUTTON_UP): {
             ev.m.mouse = Mouse::Input {
                 {Type{ev_type}, ev_date},
                 i::event.button.which,
@@ -341,7 +341,7 @@ void This::M_Fill(Event& ev, enum_t<Type> ev_type, uint64 ev_date) {
             };
             break;
         }
-        CASE_OR(MOUSE_ADDED, MOUSE_REMOVED): {
+        VX_CASE_OR(MOUSE_ADDED, MOUSE_REMOVED): {
             ev.m.mouse_device = Mouse::Device {
                 {Type{ev_type}, ev_date},
                 i::event.mdevice.which
@@ -378,7 +378,7 @@ void This::M_Fill(Event& ev, enum_t<Type> ev_type, uint64 ev_date) {
             };
             break;
         }
-        CASE_OR(JOYSTICK_BUTTON_DOWN, JOYSTICK_BUTTON_UP): {
+        VX_CASE_OR(JOYSTICK_BUTTON_DOWN, JOYSTICK_BUTTON_UP): {
             ev.m.joystick_button = Joystick::Button {
                 {Type{ev_type}, ev_date},
                 i::event.jbutton.which,
@@ -396,7 +396,7 @@ void This::M_Fill(Event& ev, enum_t<Type> ev_type, uint64 ev_date) {
             };
             break;
         }
-        CASE_OR(JOYSTICK_ADDED, JOYSTICK_REMOVED): {
+        VX_CASE_OR(JOYSTICK_ADDED, JOYSTICK_REMOVED): {
             ev.m.joystick_device = Joystick::Device {
                 {Type{ev_type}, ev_date},
                 i::event.jdevice.which
@@ -414,7 +414,7 @@ void This::M_Fill(Event& ev, enum_t<Type> ev_type, uint64 ev_date) {
             };
             break;
         }
-        CASE_OR(GAMEPAD_BUTTON_DOWN, GAMEPAD_BUTTON_UP): {
+        VX_CASE_OR(GAMEPAD_BUTTON_DOWN, GAMEPAD_BUTTON_UP): {
             ev.m.gamepad_button = Gamepad::Button {
                 {Type{ev_type}, ev_date},
                 i::event.gbutton.which,
@@ -423,7 +423,7 @@ void This::M_Fill(Event& ev, enum_t<Type> ev_type, uint64 ev_date) {
             };
             break;
         }
-        CASE_OR(GAMEPAD_ADDED, GAMEPAD_REMOVED): {
+        VX_CASE_OR(GAMEPAD_ADDED, GAMEPAD_REMOVED): {
             ev.m.gamepad_device = Gamepad::Device {
                 {Type{ev_type}, ev_date},
                 i::event.gdevice.which
@@ -490,7 +490,7 @@ void This::M_Fill(Event& ev, enum_t<Type> ev_type, uint64 ev_date) {
             };
             break;
         }
-        CASE_OR(PEN_BUTTON_DOWN, PEN_BUTTON_UP): {
+        VX_CASE_OR(PEN_BUTTON_DOWN, PEN_BUTTON_UP): {
             ev.m.pen_button = Touch::Button {
                 {Type{ev_type}, ev_date},
                 i::event.pbutton.which,
@@ -511,7 +511,7 @@ void This::M_Fill(Event& ev, enum_t<Type> ev_type, uint64 ev_date) {
                 i::event.paxis.pen_state,
                 i::event.paxis.x,
                 i::event.paxis.y,
-                static_cast<decltype(Touch::Axis::axis)>(i::event.paxis.axis),
+                VX_CAST<decltype(Touch::Axis::axis)>(i::event.paxis.axis),
                 i::event.paxis.value
             };
             break;
@@ -603,8 +603,8 @@ void This::M_Fill(Event& ev, enum_t<Type> ev_type, uint64 ev_date) {
 
 
 void This::m_toVexaEvent(void* sdl_event) {
-    m_type = M_ToVexaEventTypeRuntime(CAST<SDL_Event*>(sdl_event)->type);
-    m_date = Event::Date::DurationT{CAST<SDL_Event*>(sdl_event)->common.timestamp};
+    m_type = M_ToVexaEventTypeRuntime(VX_CAST<SDL_Event*>(sdl_event)->type);
+    m_date = Event::Date::DurationT{VX_CAST<SDL_Event*>(sdl_event)->common.timestamp};
 }
 
 
@@ -639,4 +639,4 @@ VX_NODISCARD bool This::isLast() const {
 }
 
 
-NAMESPACE_END(vexa)
+VX_NAMESPACE_END(vexa)

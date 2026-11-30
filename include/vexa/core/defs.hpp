@@ -7,13 +7,22 @@ namespace vexa {
 }
 
 
-#define NAMESPACE_BEGIN($NAME) namespace $NAME {
-#define NAMESPACE_END($NS_NAME_OPTIN) }
-#define CAST static_cast
-#define PANIC() __builtin_trap()
+#if !defined IS_NULL
+    #define IS_NULL($PTR) (($PTR) == nullptr)
+#endif
 
-#define IF_THEN($CONDITION, $STATEMENT) if(($CONDITION)) {DEFINE_STMT($STATEMENT)}
-#define CASE_OR($CASE_1, $CASE_2)  case $CASE_1: case $CASE_2
+#if !defined IF_THEN
+    #define IF_THEN($CONDITION, $STATEMENT) if(($CONDITION)) { VX_PP_STMT($STATEMENT) }
+#endif
+
+
+
+#define VX_NAMESPACE_BEGIN($NAME) namespace $NAME {
+#define VX_NAMESPACE_END($NS_NAME_OPTIN) }
+#define VX_CAST static_cast
+#define VX_PANIC() __builtin_trap()
+
+#define VX_CASE_OR($CASE_1, $CASE_2)  case $CASE_1: case $CASE_2
 
 
 #if defined _WIN32
@@ -62,19 +71,19 @@ extern "C" long write(int, const void*, unsigned long);
         VX_WRITE(2, _file_name, sizeof(_file_name) - 1); \
         VX_WRITE(2, _line, sizeof(_line) - 1); \
         VX_WRITE(2, &_nl, 1); \
-        PANIC(); \
+        VX_PANIC(); \
     } while (0);
 
 
-#define DO_PRAGMA($PRAGMA) _Pragma(#$PRAGMA)
-#define DEFINE_STMT($STATEMENT) do {$STATEMENT} while(false);
+#define VX_PRAGMA($PRAGMA) _Pragma(#$PRAGMA)
+#define VX_PP_STMT($STATEMENT) do {$STATEMENT} while(false);
 
-#define IGNORE_WARNING_BEGIN($DIAGNOSTIC) \
-    DO_PRAGMA(GCC diagnostic push) \
-    DO_PRAGMA(GCC diagnostic ignored $DIAGNOSTIC)
+#define VX_IGNORE_WARNING_BEGIN($DIAGNOSTIC) \
+    VX_PRAGMA(GCC diagnostic push) \
+    VX_PRAGMA(GCC diagnostic ignored $DIAGNOSTIC)
 
-#define IGNORE_WARNING_END($DIAGNOSTIC_OPTIN) \
-    DO_PRAGMA(GCC diagnostic pop)
+#define VX_IGNORE_WARNING_END($DIAGNOSTIC_OPTIN) \
+    VX_PRAGMA(GCC diagnostic pop)
 
 
 #define VX_STRINGIFY_IMPL(x) #x
@@ -82,16 +91,16 @@ extern "C" long write(int, const void*, unsigned long);
 #define VX_LINE_STR VX_STRINGIFY(__LINE__)
 
 
-#define GEN_BITOPS($TYPE, $UNDERLYING) \
+#define VX_GEN_BITOPS($TYPE, $UNDERLYING) \
     constexpr $TYPE operator~ ($TYPE right) { \
-        return CAST<$TYPE>(~CAST<$UNDERLYING>(right)); \
+        return VX_CAST<$TYPE>(~VX_CAST<$UNDERLYING>(right)); \
     } \
     constexpr $TYPE operator& ($TYPE left, $TYPE right) { \
-        return static_cast<$TYPE>(CAST<$UNDERLYING>(left) & CAST<$UNDERLYING>(right)); \
+        return static_cast<$TYPE>(VX_CAST<$UNDERLYING>(left) & VX_CAST<$UNDERLYING>(right)); \
     } \
     \
     constexpr $TYPE operator| ($TYPE left, $TYPE right) { \
-        return static_cast<$TYPE>(CAST<$UNDERLYING>(left) | CAST<$UNDERLYING>(right)); \
+        return static_cast<$TYPE>(VX_CAST<$UNDERLYING>(left) | VX_CAST<$UNDERLYING>(right)); \
     } \
     \
     constexpr $TYPE& operator&= ($TYPE& left, const $TYPE& right) { \
@@ -103,30 +112,41 @@ extern "C" long write(int, const void*, unsigned long);
     } \
 
 
-
 #define VX_MAP($VEXA, $SDL) case $SDL: return $VEXA; break
 #define VX_REVERSE_MAP($SDL, $VEXA) case $VEXA: return $SDL; break
 
 #define VX_NODISCARD  [[nodiscard]]
 
-#define VX_FINLINE  [[gnu::always_inline]]
-
-#define LAUNDER($PTR) __builtin_launder($PTR);
-
-#define VX_STATIC_ERR($MESSAGE) static_assert(false, $MESSAGE)
-
-
-#define VX_STATIC_CLASS : private CN_SC
-class CN_SC {
-    // delete ctor/dtor
-    CN_SC() = delete;  ~CN_SC() = delete;
-    // delete copy ops
-    CN_SC(const CN_SC&) = delete;  CN_SC& operator=(const CN_SC&) = delete;
-    // delete move ops
-    CN_SC(CN_SC&&) = delete;  CN_SC& operator=(CN_SC&&) = delete;
-};
-
 #define VX_UNREACHABLE() __builtin_unreachable()
 
+#define VX_FINLINE  [[gnu::always_inline]]
+
+#define VX_LAUNDER($PTR) __builtin_launder($PTR);
+
 #define VX_UNUSE(...)  (unuse_symbol(__VA_ARGS__));
-namespace vexa { template<typename... Args> constexpr void unuse_symbol(Args&&...) {} }
+
+#define VX_STATIC_CLASS : private ::vexa::macro_detail::CtorDtorCopyMoveDisabler
+
+#define VX_FMT_FN_LOG_ERR(LOGGER, TYPE, MSG, ...) \
+    LOGGER(#TYPE "::{}(): " MSG, __func__ __VA_OPT__(,) __VA_ARGS__)
+
+
+
+namespace vexa::macro_detail
+{
+    template<typename... Args> constexpr void unuse_symbol(Args&&...) {}
+
+    class CtorDtorCopyMoveDisabler {
+        // delete ctor/dtor
+        CtorDtorCopyMoveDisabler() = delete;
+        ~CtorDtorCopyMoveDisabler() = delete;
+        // delete copy ops
+        CtorDtorCopyMoveDisabler(const CtorDtorCopyMoveDisabler&) = delete;
+        CtorDtorCopyMoveDisabler& operator=(const CtorDtorCopyMoveDisabler&) = delete;
+        // delete move ops
+        CtorDtorCopyMoveDisabler(CtorDtorCopyMoveDisabler&&) = delete;
+        CtorDtorCopyMoveDisabler& operator=(CtorDtorCopyMoveDisabler&&) = delete;
+    };
+
+}
+

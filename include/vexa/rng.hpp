@@ -1,8 +1,8 @@
 #pragma once
 #include "core/defs.hpp"
 
-NAMESPACE_BEGIN(vexa)
-NAMESPACE_BEGIN(rng)
+VX_NAMESPACE_BEGIN(vexa)
+VX_NAMESPACE_BEGIN(rng)
 
 // Fast Xorshift prng implementation
 template<typename T>
@@ -49,5 +49,5 @@ template<FloatConcept T>
 extern T random(NoDeduce<T> min, NoDeduce<T> max);
 
 
-NAMESPACE_END(rng)
-NAMESPACE_END(vexa)
+VX_NAMESPACE_END(rng)
+VX_NAMESPACE_END(vexa)

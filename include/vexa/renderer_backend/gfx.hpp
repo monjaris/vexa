@@ -4,7 +4,7 @@
 struct SDL_Renderer;
 
 
-NAMESPACE_BEGIN(vexa::gfx)
+VX_NAMESPACE_BEGIN(vexa::gfx)
 
 
 // sets implementation-side global color variable and internal renderer color to a value
@@ -68,4 +68,4 @@ void line_N_circle(void* renderer_ptr, fp32 x, fp32 y, fp32 r, uint32 segments);
 
 
 
-NAMESPACE_END(vexa::gfx)
+VX_NAMESPACE_END(vexa::gfx)

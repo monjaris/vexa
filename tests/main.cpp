@@ -36,7 +36,10 @@ int main()
     gfx.setMode(Renderer::STRETCH);
 
     std::string asset_path = findProjectRoot().string() + "/tests/assets/gd.png";
-    Texture texture = gfx.loadTexture(Image::Load(asset_path.c_str()));
+    Image image = Image::Load(asset_path.c_str());
+    image.resize(image.size().scale(0.75));
+    image.rotate(Angle::Deg(45));
+    Texture texture = gfx.createTexture(std::move(image));
     Font font;
 
     log::setEnabled(false);
@@ -87,7 +90,9 @@ int main()
 
         gfx.drawTexture(texture, {100, 100});
 
-        gfx.drawText(font, "Hello, World!", {400, 400}, Color::MAGENTA);
+        const Rect window_rect = Rect::FromInts(window.position(), window.size());
+        gfx.drawText(font, "Hello, World!", window_rect.bottom().scaleX(0.8), Color::MAGENTA
+        );
 
         gfx.circleFill(Circle{{600, 400}, 100}, Color::RED, Circle::NORMAL);
 

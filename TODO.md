@@ -1,6 +1,10 @@
 # TODOs
 
+- Angle::{clamp, normalize} are currently broken, FIX THEM
+
 - add resize and rotation methods in Image
+
+- replace if-null checks with IS_NULL() private macro
 
 - add rest rendering methods to Renderer
 

@@ -2,7 +2,7 @@
 #include "core/common.hpp"
 #include "Texture.hpp"
 #include "Font.hpp"
-NAMESPACE_BEGIN(vexa)
+VX_NAMESPACE_BEGIN(vexa)
 
 
 class VX_NODISCARD Renderer
@@ -33,6 +33,8 @@ class VX_NODISCARD Renderer
     }
     m_bconfig;
 
+
+    Texture m_createTexture(Image&& image);
 
 public:
     enum class Mode : uint8
@@ -72,9 +74,9 @@ public:
     void finish();
 
     // create texture from image
-    Texture loadTexture(Image&& image);
+    Texture createTexture(Image&& image);
     // create texture from font
-    Texture loadTexture(Font& font, uint64 font_ize, const char* text);
+    Texture createTexture(Font& font, uint64 font_ize, const char* text);
 
     void drawTexture(const Texture& texture, Vec2 pos);
     void drawTexture(const Texture& texture, Vec2 pos, Color color);
@@ -113,4 +115,4 @@ public:
 
 
 
-NAMESPACE_END(vexa)
+VX_NAMESPACE_END(vexa)

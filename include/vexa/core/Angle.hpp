@@ -1,27 +1,42 @@
 #pragma once
 #include "defs.hpp"
 #include "math.hpp"
-NAMESPACE_BEGIN(vexa)
+VX_NAMESPACE_BEGIN(vexa)
 
-struct Angle {
-    fp32 radians;
+class Angle {
+    fp32 m_radians;
 
-    constexpr Angle (fp32 radians): radians(radians) {}
-    constexpr Angle (fp32 degrees, void* null): radians(math::toRadians(degrees)) {}
+    explicit constexpr Angle (fp32 m_radians): m_radians(m_radians) {}
+
+public:
+
+    constexpr static Angle Deg(fp32 degrees) {
+        return Angle { math::toRadians(degrees) };
+    }
+
+    constexpr static Angle Rad(fp32 m_radians) {
+        return Angle { m_radians };
+    }
+
+
+    // return angle value in m_radians
+    constexpr fp32 radians() const {
+        return math::toDegrees(m_radians);
+    }
 
     // returns angle value in degrees
     constexpr fp32 degrees() const {
-        return math::toDegrees(radians);
+        return math::toDegrees(m_radians);
     }
 
     constexpr fp32 clamp() {
-        return math::clamp(radians, 0.f, 360.f);
+        return math::clamp(m_radians, 0.f, 360.f);
     }
 
     constexpr fp32 normalize() const {
-        return Angle{radians}.clamp() * (1.f/math::PI32);
+        return Angle{m_radians}.clamp() * (1.f/math::PI32);
     }
 };
 
 
-NAMESPACE_END(vexa)
+VX_NAMESPACE_END(vexa)

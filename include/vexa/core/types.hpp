@@ -76,8 +76,13 @@ using NoDeduce = typeimpl::NoDeduceImpl<T>::Type;
 template<class T> using enum_t = typeimpl::UnderlyingTypeImpl<T>::Type;
 
 template<class EnumType>
-enum_t<EnumType> enum_v(EnumType enum_member) {
-    return static_cast<enum_t<EnumType>>(enum_member);
+enum_t<EnumType> enum_v(EnumType enumerator) {
+    return static_cast<enum_t<EnumType>>(enumerator);
+}
+
+template<class TargetEnumType, class EnumType>
+TargetEnumType enum_conv(EnumType enumerator) {
+    return static_cast<TargetEnumType>(enum_v(enumerator));
 }
 
 

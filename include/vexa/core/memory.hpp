@@ -1,7 +1,7 @@
 #pragma once
 #include "defs.hpp"
-NAMESPACE_BEGIN(vexa)
-inline NAMESPACE_BEGIN(mem)
+VX_NAMESPACE_BEGIN(vexa)
+inline VX_NAMESPACE_BEGIN(mem)
 
 
 template<typename T>
@@ -18,20 +18,20 @@ constexpr T* address(const T& obj) {
 
 template<typename T>
 constexpr RmRef<T>&& move(T&& value) {
-    return CAST<RmRef<T>&&>(value);
+    return VX_CAST<RmRef<T>&&>(value);
 }
 
 
 template<typename T>
 constexpr T&& forward(RmRef<T>& value) {
-    return CAST<T&&>(value);
+    return VX_CAST<T&&>(value);
 }
 // must overload
 template<typename T>
 constexpr T&& forward(RmRef<T>&& value)
 {
     static_assert(!is_lvref<T>);
-    return CAST<T&&>(value);
+    return VX_CAST<T&&>(value);
 }
 
 
@@ -131,5 +131,5 @@ public:
 
 
 
-NAMESPACE_END(mem)
-NAMESPACE_END(vexa)
+VX_NAMESPACE_END(mem)
+VX_NAMESPACE_END(vexa)

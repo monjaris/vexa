@@ -1,8 +1,8 @@
 #include <random>
 #include "vexa/rng.hpp"
 
-NAMESPACE_BEGIN(vexa)
-NAMESPACE_BEGIN(rng)
+VX_NAMESPACE_BEGIN(vexa)
+VX_NAMESPACE_BEGIN(rng)
 
 template<IntConcept T>
 T random(NoDeduce<T> min, NoDeduce<T> max) {
@@ -46,5 +46,5 @@ INST_TEMPLATE_RANDOM(fp64)
 
 #undef INST_TEMPLATE_RANDOM
 
-NAMESPACE_END(rng)
-NAMESPACE_END(vexa)
+VX_NAMESPACE_END(rng)
+VX_NAMESPACE_END(vexa)

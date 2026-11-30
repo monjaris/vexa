@@ -9,7 +9,7 @@
 #include "os.hpp"
 #include "rng.hpp"
 
-NAMESPACE_BEGIN(vexa)
+VX_NAMESPACE_BEGIN(vexa)
 
 
 enum class Subsys : uint16 {
@@ -46,7 +46,11 @@ time::Nanos Uptime();
 
 
 // generate bit operators for Subsys enum
-GEN_BITOPS(Subsys, enum_t<Subsys>);
+VX_GEN_BITOPS(Subsys, enum_t<Subsys>);
 
 
-NAMESPACE_END(vexa)
+VX_NAMESPACE_END(vexa)
+
+
+#undef IS_NULL
+#undef IF_THEN

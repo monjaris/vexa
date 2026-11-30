@@ -1,7 +1,8 @@
 #pragma once
 #include "core/vec.hpp"
 #include "core/memory.hpp"
-NAMESPACE_BEGIN(vexa)
+#include "core/Angle.hpp"
+VX_NAMESPACE_BEGIN(vexa)
 
 
 /* Image TODO (pasted from vendored code) */
@@ -20,13 +21,28 @@ class VX_NODISCARD Image
     friend class Font;
 
     struct M {
-        bool is_loaded = false;
-        void* image = nullptr;
-        const char* path = nullptr;
+        void* surface = {};
+        const char* path = {};
     } m;
 
     static constexpr const char* MSG_LOAD_FAIL_PATH = {
-        "Image::Load(): Failed to load image from path: '{}'"
+        "Failed to load image from path: '{}'"
+    };
+
+    static constexpr const char* MSG_NULL_RESOURCE = {
+        "Image resource is not loaded"
+    };
+
+
+    void m_check();
+
+public:
+
+    enum class Resize {
+        NONE,
+        LINEAR,
+        NEAREST,
+        PIXELS
     };
 
 
@@ -49,10 +65,15 @@ public:
 
     bool operator== (const Image& other) const;
 
-    void* ptr();
-    Vec2i size();
-    const char* path();
+
+    void* data();
+    const char* path() const;
+    Vec2i size() const;
+    int32 pitch() const;
+
+    bool resize(Vec2i new_size, Resize resize_mode = Resize::LINEAR);
+    bool rotate(Angle radians);
 };
 
 
-NAMESPACE_END(vexa)
+VX_NAMESPACE_END(vexa)

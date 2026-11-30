@@ -1,16 +1,11 @@
 #pragma once
 #include "Image.hpp"
-NAMESPACE_BEGIN(vexa)
+VX_NAMESPACE_BEGIN(vexa)
 
 
 class VX_NODISCARD Texture
 {
     friend class Renderer;
-
-
-    static constexpr const char* MSG_LOAD_FAIL = {
-        "Failed to load texture from path: '{}'"
-    };
 
 
     static inline uint32 M_id_counter = 0;
@@ -42,4 +37,4 @@ public:
 };
 
 
-NAMESPACE_END(vexa)
+VX_NAMESPACE_END(vexa)

@@ -2,7 +2,7 @@
 #include <SDL3/SDL.h>
 #include "vexa/Renderer.hpp"
 #include "vexa/renderer_backend/gfx.hpp"
-NAMESPACE_BEGIN(vexa)
+VX_NAMESPACE_BEGIN(vexa)
 
 
 #define FN "Renderer::{}(): "
@@ -12,7 +12,7 @@ NAMESPACE_BEGIN(vexa)
  * I used a little ambigious and unusual naming here(for shorter names):
  * m - message,  f - fatal, e - error  (applies to pre-first underscore)
  */
-IGNORE_WARNING_BEGIN("-Wunused-const-variable")
+VX_IGNORE_WARNING_BEGIN("-Wunused-const-variable")
 #define DEF_MSG static constexpr inline const char* const
     DEF_MSG mf_failed_to_create_renderer
         { "an error occured while creating the renderer" };
@@ -27,7 +27,7 @@ IGNORE_WARNING_BEGIN("-Wunused-const-variable")
         { "couldn't create renderer because it already exists" };
 
 #undef DEF_MSG
-IGNORE_WARNING_END("-Wunused-const-variable")
+VX_IGNORE_WARNING_END("-Wunused-const-variable")
 
 
 
@@ -133,12 +133,12 @@ bool This::vsync() {
 }
 
 Renderer& This::setMode(Mode render_mode) {
-    m_bconfig.mode = CAST<uint8>(render_mode);
+    m_bconfig.mode = VX_CAST<uint8>(render_mode);
     if (impl->m_init) {
         int win_w, win_h;
         SDL_GetWindowSize(impl->m_window, &win_w, &win_h);
         SDL_SetRenderLogicalPresentation(
-            impl->m_renderer, win_w, win_h, SDL_RendererLogicalPresentation(CAST<uint8>(render_mode))
+            impl->m_renderer, win_w, win_h, SDL_RendererLogicalPresentation(VX_CAST<uint8>(render_mode))
         );
     }
 
@@ -152,7 +152,7 @@ This::Mode This::mode() {
     SDL_GetWindowSize(impl->m_window, &win_w, &win_h);
     SDL_GetRenderLogicalPresentation(impl->m_renderer, &win_w, &win_h, &rlp);
 
-    return CAST<Mode>(rlp);
+    return VX_CAST<Mode>(rlp);
 }
 
 
@@ -182,15 +182,19 @@ void This::finish() {
 }
 
 
-
-Texture This::loadTexture(Image&& texture_source) {
+VX_FINLINE Texture This::m_createTexture(Image&& texture_source) {
     return Texture::M_Load(impl->m_renderer, texture_source);
 }
+
+Texture This::createTexture(Image&& texture_source) {
+    return m_createTexture(std::move(texture_source));
+}
+
 // overload
-Texture This::loadTexture(Font& font, uint64 font_size, const char* text) {
+Texture This::createTexture(Font& font, uint64 font_size, const char* text) {
     font.setSize(font_size);
-    Image image = font.createImage(text, Color::BLACK, Color::WHITE);
-    return loadTexture(std::move(image));
+    Image font_image = font.createImage(text, Color::BLACK, Color::WHITE);
+    return m_createTexture(std::move(font_image));
 }
 
 
@@ -198,12 +202,12 @@ Texture This::loadTexture(Font& font, uint64 font_size, const char* text) {
 // render texture at given pos
 void This::drawTexture(const Texture& texture, Vec2 pos)
 {
-    auto* sdl_texture = CAST<SDL_Texture*>(texture.m.texture);
+    auto* sdl_texture = VX_CAST<SDL_Texture*>(texture.m.texture);
 
     SDL_FRect dest = {
         pos.x, pos.y,
-        CAST<fp32>(sdl_texture->w),
-        CAST<fp32>(sdl_texture->h)
+        VX_CAST<fp32>(sdl_texture->w),
+        VX_CAST<fp32>(sdl_texture->h)
     };
 
     SDL_RenderTexture(impl->m_renderer, sdl_texture, nullptr, &dest);
@@ -211,8 +215,8 @@ void This::drawTexture(const Texture& texture, Vec2 pos)
 // overload
 void This::drawTexture(const Texture& texture, Vec2 pos, Color color)
 {
-    SDL_SetTextureColorMod(CAST<SDL_Texture*>(texture.m.texture), color.r, color.g, color.b);
-    SDL_SetTextureAlphaMod(CAST<SDL_Texture*>(texture.m.texture), color.a);
+    SDL_SetTextureColorMod(VX_CAST<SDL_Texture*>(texture.m.texture), color.r, color.g, color.b);
+    SDL_SetTextureAlphaMod(VX_CAST<SDL_Texture*>(texture.m.texture), color.a);
     drawTexture(texture, pos);
 }
 // overload again
@@ -222,7 +226,7 @@ void This::drawTexture(const Texture& texture, Rect src, Rect dest)
     SDL_FRect dest_rect = {dest.pos.x, dest.pos.y, dest.size.x, dest.size.y};
 
     SDL_RenderTexture(
-        impl->m_renderer, CAST<SDL_Texture*>(texture.m.texture),
+        impl->m_renderer, VX_CAST<SDL_Texture*>(texture.m.texture),
         src.isEmpty()? nullptr : &src_rect,
         dest.isEmpty()? nullptr : &dest_rect
     );
@@ -231,8 +235,8 @@ void This::drawTexture(const Texture& texture, Rect src, Rect dest)
 void This::drawTexture(
     const Texture& texture, Rect src, Rect dest, Color color
 ){
-    SDL_SetTextureColorMod(CAST<SDL_Texture*>(texture.m.texture), color.r, color.g, color.b);
-    SDL_SetTextureAlphaMod(CAST<SDL_Texture*>(texture.m.texture), color.a);
+    SDL_SetTextureColorMod(VX_CAST<SDL_Texture*>(texture.m.texture), color.r, color.g, color.b);
+    SDL_SetTextureAlphaMod(VX_CAST<SDL_Texture*>(texture.m.texture), color.a);
     drawTexture(texture, src, dest);
 }
 
@@ -242,7 +246,7 @@ void This::drawTexture(
 // render font with text
 void This::drawText(Font& font, const char* text, Vec2 pos, Color color, Color bg) {
     Image image = font.createImage(text, bg, color);
-    Texture texture = loadTexture(std::move(image));
+    Texture texture = createTexture(std::move(image));
     drawTexture(texture, pos);
 }
 // overload
@@ -392,4 +396,4 @@ void This::circleLines(Circle circle, ColorF32 color, fp32 quality) {
 
 
 
-NAMESPACE_END(vexa)
+VX_NAMESPACE_END(vexa)

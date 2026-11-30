@@ -1,7 +1,7 @@
 #pragma once
 #include "defs.hpp"
-NAMESPACE_BEGIN(vexa)
-inline NAMESPACE_BEGIN(colors)
+VX_NAMESPACE_BEGIN(vexa)
+inline VX_NAMESPACE_BEGIN(colors)
 
 // class declarations
 template <typename T> requires (is_same_t<uint8, T> || is_same_t<fp32, T>) struct ColorBase;
@@ -103,8 +103,8 @@ constexpr Color ColorF32::toU8() const {
     constexpr fp32 scale = 255.0f;
 
     return {
-        static_cast<Color::Value>(r * scale), static_cast<Color::Value>(g * scale),
-        static_cast<Color::Value>(b * scale), static_cast<Color::Value>(a * scale)
+        VX_CAST<Color::Value>(r * scale), VX_CAST<Color::Value>(g * scale),
+        VX_CAST<Color::Value>(b * scale), VX_CAST<Color::Value>(a * scale)
     };
 }
 
@@ -134,5 +134,5 @@ constexpr inline const ColorF32 ColorF32::MAGENTA = {1.0f, 0.0f, 1.0f};
 
 
 
-NAMESPACE_END(colors)
-NAMESPACE_END(vexa)
+VX_NAMESPACE_END(colors)
+VX_NAMESPACE_END(vexa)

@@ -2,7 +2,7 @@
 #include "vexa/core/defs.hpp"
 #include "vexa/core/StrBuf.hpp"
 #include <climits>
-NAMESPACE_BEGIN(vexa::os)
+VX_NAMESPACE_BEGIN(vexa::os)
 
 constexpr uint32 FS_PATH_MAX = {
 #   if defined VX_WINDOWS
@@ -31,4 +31,4 @@ StrBuf<FS_PATH_MAX> homeDir();
 
 StrBuf<FS_PATH_MAX> execPath();
 
-NAMESPACE_END(vexa::os)
+VX_NAMESPACE_END(vexa::os)

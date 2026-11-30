@@ -2,7 +2,7 @@
 #include "vexa/Font.hpp"
 #include "vexa/core/log.hpp"
 #include "vexa/core/utils.hpp"
-NAMESPACE_BEGIN(vexa)
+VX_NAMESPACE_BEGIN(vexa)
 
 #define EXTERN_CAST($OBJ) (static_cast<TTF_Font*>($OBJ))
 
@@ -95,8 +95,7 @@ Image This::createImage(const char* text, Color bg, Color fg) {
     if (surface == nullptr) {
         log::error(FN"{}", __func__, This::MSG_CREATE_IMAGE_FAIL);
     } else {
-        build.m.image = surface;
-        build.m.is_loaded = true;
+        build.m.surface = surface;
         build.m.path = m.path;
     }
 
@@ -123,4 +122,4 @@ fp32 This::size() const {
     return m.size;
 }
 
-NAMESPACE_END(vexa)
+VX_NAMESPACE_END(vexa)

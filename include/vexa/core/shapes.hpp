@@ -2,8 +2,8 @@
 #include "defs.hpp"
 #include "vec.hpp"
 #include "math.hpp"
-NAMESPACE_BEGIN(vexa)
-inline NAMESPACE_BEGIN(shapes)
+VX_NAMESPACE_BEGIN(vexa)
+inline VX_NAMESPACE_BEGIN(shapes)
 
 
 // returns sum of all sides
@@ -55,7 +55,6 @@ struct VX_NODISCARD Rect {
     Vec2 pos;
     Vec2 size;
 
-
     // default ctor
     constexpr Rect(): pos({0, 0}), size({0, 0}) {}
 
@@ -65,12 +64,20 @@ struct VX_NODISCARD Rect {
 
     // initialized via: (x, y, w, h)
     explicit constexpr Rect(
-        Vec2::ValueT x, Vec2::ValueT y, Vec2::ValueT width, Vec2::ValueT height
+        fp32 x, fp32 y, fp32 width, fp32 height
     ): pos({x, y}), size(width, height) {}
 
     // initialized as a square: ({x, y}, a)
-    explicit constexpr Rect(Vec2 position, Vec2::ValueT side)
-        : pos(position), size({side, side}) {}
+    explicit constexpr Rect(Vec2 position, fp32 each_side)
+        : pos(position), size({each_side, each_side}) {}
+
+
+    static constexpr Rect FromInts(Vec2i pos, Vec2i size) {
+        return Rect {
+            VX_CAST<fp32>(pos.x), VX_CAST<fp32>(pos.y),
+            VX_CAST<fp32>(size.x), VX_CAST<fp32>(size.y)
+        };
+    }
 
 
     // methods: empty(), isSane(), area(), perimeter(), center()
@@ -131,7 +138,7 @@ struct VX_NODISCARD Circle {
     static constexpr fp32 PERFECT = 0.270f;
 
     // create a circle: ({x, y}, r)
-    explicit constexpr Circle(Vec2 position, Vec2::ValueT radius)
+    explicit constexpr Circle(Vec2 position, fp32 radius)
         : pos(position), radius(radius) {}
 
 
@@ -149,12 +156,12 @@ struct VX_NODISCARD Circle {
     }
 
     VX_FINLINE constexpr uint32 segments(fp32 quality) const {
-        return static_cast<uint32>(
-            quality * (2.0f * math::PI32 * static_cast<fp32>(radius))
+        return VX_CAST<uint32>(
+            quality * (2.0f * math::PI32 * VX_CAST<fp32>(radius))
         );
     }
 };
 
 
-NAMESPACE_END(shapes)
-NAMESPACE_END(vexa)
+VX_NAMESPACE_END(shapes)
+VX_NAMESPACE_END(vexa)

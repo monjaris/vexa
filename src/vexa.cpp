@@ -1,6 +1,6 @@
 #include <SDL3/SDL.h>
 #include "vexa/vexa.hpp"
-NAMESPACE_BEGIN(vexa)
+VX_NAMESPACE_BEGIN(vexa)
 
 
 void _quitSubsystems();
@@ -48,8 +48,8 @@ bool initVX(Subsys initial_subsystems) {
         using subsys_int = enum_t<Subsys>;
         subsys_int subsys = _toSDLSubsys(vx_subsystems.value());
 
-        if (subsys & CAST<subsys_int>(FONT)) {
-            subsys &= ~CAST<subsys_int>(FONT);
+        if (subsys & VX_CAST<subsys_int>(FONT)) {
+            subsys &= ~VX_CAST<subsys_int>(FONT);
             Importer::fontInit();
         }
 
@@ -68,8 +68,8 @@ void _quitSubsystems() {
         using subsys_int = enum_t<Subsys>;
         subsys_int subsys = _toSDLSubsys(vx_subsystems.value());
 
-        if (subsys & CAST<subsys_int>(FONT)) {
-            subsys &= ~CAST<subsys_int>(FONT);
+        if (subsys & VX_CAST<subsys_int>(FONT)) {
+            subsys &= ~VX_CAST<subsys_int>(FONT);
             Importer::fontQuit();
         }
 
@@ -140,4 +140,4 @@ constexpr uint32 _toSDLSubsys(Subsys subsys) {
 
 
 
-NAMESPACE_END(vexa)
+VX_NAMESPACE_END(vexa)

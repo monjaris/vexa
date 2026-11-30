@@ -1,6 +1,6 @@
 #pragma once
 #include "core/defs.hpp"
-NAMESPACE_BEGIN(vexa::time)
+VX_NAMESPACE_BEGIN(vexa::time)
 
 
 template<class T> concept DurationConcept = (
@@ -87,7 +87,7 @@ public:
 
 
     consteval inline uint64 ratio() const { return t_ratio; }
-    constexpr inline ValueT amount() const { return m_nanos / static_cast<ValueT>(t_ratio); }
+    constexpr inline ValueT amount() const { return m_nanos / VX_CAST<ValueT>(t_ratio); }
     constexpr inline ValueT nanos() const { return m_nanos; }
     constexpr inline ValueT micros() const { return m_nanos / 1'000.0l; }
     constexpr inline ValueT millis() const { return m_nanos / 1'000'000.0l; }
@@ -152,8 +152,8 @@ public:
         using DurValT = DurationT::ValueT;
 
         return DurationT::FromNanos(
-            CAST<DurValT>(internal::impl_now_nanos().nanos())
-            - CAST<DurValT>(m_since_epoch.nanos())
+            VX_CAST<DurValT>(internal::impl_now_nanos().nanos())
+            - VX_CAST<DurValT>(m_since_epoch.nanos())
         );
     }
 };
@@ -174,4 +174,4 @@ TimePointT now() {
 
 
 
-NAMESPACE_END(vexa::time)
+VX_NAMESPACE_END(vexa::time)

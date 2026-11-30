@@ -1,6 +1,6 @@
 #pragma once
 #include "common.hpp"
-NAMESPACE_BEGIN(vexa)
+VX_NAMESPACE_BEGIN(vexa)
 
 
 /*
@@ -303,10 +303,10 @@ using KeycodeValueT = enum_t<Keycode>;
 
 
 //  KeyMod methods  //
-GEN_BITOPS(KeyMod, KeyModValueT);  // wrapped to a macro now
+VX_GEN_BITOPS(KeyMod, KeyModValueT);  // wrapped to a macro now
 
 constexpr bool operator== (const KeyMod first, const KeyMod second) {
-    return CAST<KeyModValueT>(first) == CAST<KeyModValueT>(second);
+    return VX_CAST<KeyModValueT>(first) == VX_CAST<KeyModValueT>(second);
 }
 
 
@@ -321,4 +321,4 @@ constexpr KeycodeValueT keyToKeycode = in | (KeycodeValueT)Keycode::SCANCODE_MAS
 
 
 
-NAMESPACE_END(vexa)
+VX_NAMESPACE_END(vexa)

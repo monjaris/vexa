@@ -2,7 +2,7 @@
 #include <chrono>
 #include <SDL3/SDL.h>
 #include "vexa/time.hpp"
-NAMESPACE_BEGIN(vexa::time)
+VX_NAMESPACE_BEGIN(vexa::time)
 
 namespace chrono = std::chrono;
 
@@ -17,4 +17,4 @@ Nanos internal::impl_now_nanos() {
 }
 
 
-NAMESPACE_END(vexa::time)
+VX_NAMESPACE_END(vexa::time)

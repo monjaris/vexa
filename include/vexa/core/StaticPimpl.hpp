@@ -1,7 +1,7 @@
 #pragma once
 #include "defs.hpp"
 #include "memory.hpp"
-NAMESPACE_BEGIN(vexa)
+VX_NAMESPACE_BEGIN(vexa)
 
 
 namespace internal {
@@ -26,8 +26,8 @@ class StaticPimpl
     alignas(alignment) internal::Byte m_data[m_size];
     bool m_constructed = false;
 
-    ImplT* mGet() { return LAUNDER(reinterpret_cast<ImplT*>(m_data)); }
-    const ImplT* mGetConst() const { return LAUNDER(reinterpret_cast<const ImplT*>(m_data)); }
+    ImplT* mGet() { return VX_LAUNDER(reinterpret_cast<ImplT*>(m_data)); }
+    const ImplT* mGetConst() const { return VX_LAUNDER(reinterpret_cast<const ImplT*>(m_data)); }
 
 public:
     StaticPimpl() = default;
@@ -77,7 +77,7 @@ public:
     }
 
     constexpr void construct(ImplT&& other) {
-        new (m_data) ImplT(static_cast<ImplT&&>(other));
+        new (m_data) ImplT(VX_CAST<ImplT&&>(other));
         m_constructed = true;
     }
 
@@ -98,4 +98,4 @@ public:
 };
 
 
-NAMESPACE_END(vexa)
+VX_NAMESPACE_END(vexa)

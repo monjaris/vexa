@@ -7,7 +7,7 @@ extern "C" { float cosf(float);  float sinf(float); }
 constexpr vexa::fp32 PI32 = 3.14159265f;
 
 
-NAMESPACE_BEGIN(vexa)
+VX_NAMESPACE_BEGIN(vexa)
 
 #define SDL_REND ((SDL_Renderer*)renderer_ptr)
 
@@ -189,7 +189,7 @@ void gfx::fill_circle(void* renderer_ptr, fp32 x, fp32 y, fp32 r, uint32 segment
     SDL_Vertex vertices[MAX_SEGMENTS + 1];
     int32 indices [MAX_SEGMENTS * 3];
 
-    fp32 step_rad = 2.0f * PI32 / CAST<fp32>(segments);
+    fp32 step_rad = 2.0f * PI32 / VX_CAST<fp32>(segments);
 
     vertices[0] = {
         .position  = {x, y},
@@ -199,7 +199,7 @@ void gfx::fill_circle(void* renderer_ptr, fp32 x, fp32 y, fp32 r, uint32 segment
 
     for (uint32 i = 0; i < segments; ++i)
     {
-        fp32 angle = step_rad * static_cast<fp32>(i);
+        fp32 angle = step_rad * VX_CAST<fp32>(i);
 
         fp32 x_i = x + ::cosf(angle) * r;
         fp32 y_i = y + ::sinf(angle) * r;
@@ -214,17 +214,17 @@ void gfx::fill_circle(void* renderer_ptr, fp32 x, fp32 y, fp32 r, uint32 segment
         uint32 next    = (current % segments) + 1;
 
         indices[i * 3 + 0] = 0;
-        indices[i * 3 + 1] = CAST<int32>(current);
-        indices[i * 3 + 2] = CAST<int32>(next);
+        indices[i * 3 + 1] = VX_CAST<int32>(current);
+        indices[i * 3 + 2] = VX_CAST<int32>(next);
     }
 
     SDL_RenderGeometry(
         SDL_REND,
         nullptr,
         vertices,
-        CAST<int>(segments + 1),
+        VX_CAST<int>(segments + 1),
         indices,
-        CAST<int>(segments * 3)
+        VX_CAST<int>(segments * 3)
     );
 }
 
@@ -270,4 +270,4 @@ void gfx::line_N_circle(
 }
 
 
-NAMESPACE_END(vexa)
+VX_NAMESPACE_END(vexa)

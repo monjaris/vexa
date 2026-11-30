@@ -4,7 +4,7 @@
 #include "core/colors.hpp"
 #include "vexa/Image.hpp"
 #include "vexa/Texture.hpp"
-NAMESPACE_BEGIN(vexa)
+VX_NAMESPACE_BEGIN(vexa)
 
 
 class VX_NODISCARD Font
@@ -62,4 +62,4 @@ public:
 };
 
 
-NAMESPACE_END(vexa)
+VX_NAMESPACE_END(vexa)

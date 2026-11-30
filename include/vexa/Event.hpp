@@ -3,7 +3,7 @@
 #include "core/common.hpp"
 #include "core/Key.hpp"
 #include "time.hpp"
-NAMESPACE_BEGIN(vexa)
+VX_NAMESPACE_BEGIN(vexa)
 
 
 class VX_NODISCARD Event
@@ -19,7 +19,7 @@ public:
 
     class ActiveKeysState {
         friend ActiveKeysState ActiveKeys();
-        bool key_data[static_cast<usize>(Key::COUNT)] = {};
+        bool key_data[VX_CAST<usize>(Key::COUNT)] = {};
         enum_t<KeyMod> mod_data = 0;
 
     public:
@@ -29,12 +29,12 @@ public:
 
             // Continue chain with a Key
             Proxy operator[](Key key) const {
-                return Proxy{state, result && state.key_data[static_cast<usize>(key)]};
+                return Proxy{state, result && state.key_data[VX_CAST<usize>(key)]};
             }
 
             // Continue chain with a KeyMod
             Proxy operator[](KeyMod mod) const {
-                return Proxy{state, result && ((state.mod_data & static_cast<uint16>(mod)) != 0)};
+                return Proxy{state, result && ((state.mod_data & VX_CAST<uint16>(mod)) != 0)};
             }
 
             // Final conversion
@@ -45,11 +45,11 @@ public:
 
         // Entry points
         Proxy operator[](Key key) const {
-            return Proxy{*this, key_data[static_cast<usize>(key)]};
+            return Proxy{*this, key_data[VX_CAST<usize>(key)]};
         }
 
         Proxy operator[](KeyMod mod) const {
-            return Proxy{*this, (mod_data & static_cast<uint16>(mod)) != 0};
+            return Proxy{*this, (mod_data & VX_CAST<uint16>(mod)) != 0};
         }
 
         bool* keyData() { return key_data; }
@@ -361,7 +361,7 @@ private:
         AudioDeviceEvent audio_device;
         CameraDeviceEvent camera_device;
 
-        QuitEvent quit_ev;
+        QuitEvent quit_ev = {};
         CustomEvent custom_ev;
     } m;
 
@@ -593,4 +593,4 @@ enum Event::Type : uint64 {
 
 
 
-NAMESPACE_END(vexa)
+VX_NAMESPACE_END(vexa)

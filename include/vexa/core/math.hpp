@@ -1,8 +1,8 @@
 #pragma once
 #include <cmath>
 #include "defs.hpp"
-NAMESPACE_BEGIN(vexa)
-NAMESPACE_BEGIN(math)
+VX_NAMESPACE_BEGIN(vexa)
+VX_NAMESPACE_BEGIN(math)
 
 
 //  SQRT (consteval)  //
@@ -10,7 +10,7 @@ template<uint8 iterations = 64>
 consteval auto sqrtCT(auto x) {
     using T = decltype(x);
 
-    if(x < CAST<T>(0)) {
+    if(x < VX_CAST<T>(0)) {
         VX_WRITE(2, "sqrt of negative number is undefined\n", 38);
     }
 
@@ -47,7 +47,7 @@ constexpr inline fp64 pow(fp64 x, fp64 exp) {
 
 
 
-inline NAMESPACE_BEGIN(constants)
+inline VX_NAMESPACE_BEGIN(constants)
 
 // compile time PI as fp32 and fp64
 constexpr fp32 PI32 = 3.14159265f;
@@ -59,7 +59,7 @@ constexpr fp64 PI64_INV = 1.0f/3.14159265358979323846;
 constexpr fp32 SQRT2 = sqrtCT(2);
 constexpr fp32 SQRT2_INV = 1.0f / SQRT2;
 
-NAMESPACE_END(constants)
+VX_NAMESPACE_END(constants)
 
 
 
@@ -121,5 +121,5 @@ constexpr auto clamp(V value, T min, U max) -> std::common_type_t<V, T, U> {
 }
 
 
-NAMESPACE_END(math)
-NAMESPACE_END(vexa)
+VX_NAMESPACE_END(math)
+VX_NAMESPACE_END(vexa)
