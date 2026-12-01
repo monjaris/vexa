@@ -13,7 +13,7 @@ VX_NAMESPACE_BEGIN(vexa)
  * m - message,  f - fatal, e - error  (applies to pre-first underscore)
  */
 VX_IGNORE_WARNING_BEGIN("-Wunused-const-variable")
-#define DEF_MSG static constexpr inline const char* const
+#define DEF_MSG static constexpr const char* const
     DEF_MSG mf_failed_to_create_renderer
         { "an error occured while creating the renderer" };
 

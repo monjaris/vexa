@@ -4,7 +4,7 @@ VX_NAMESPACE_BEGIN(vexa)
 
 #define FN "Window::{}(): "
 
-#define DEF_MSG static constexpr inline const char* const
+#define DEF_MSG static constexpr const char* const
     DEF_MSG ERR_CREATE_WINDOW
         { "an error occured while creating the window" };
 
