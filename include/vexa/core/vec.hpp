@@ -7,7 +7,10 @@ inline VX_NAMESPACE_BEGIN(vec)
 
 template<class T>
 concept VectorConcept = requires(T t) {
-    t.x, t.y;
+    { t.x } -> types::NumericConcept;
+    { t.y } -> types::NumericConcept;
+
+    // NOTE: some functions may depend on T::ValueT typename
 };
 
 
@@ -38,7 +41,7 @@ constexpr fp32 VecDist(const VectorT& first, const VectorT& second) {
 
 
 template<VectorConcept VectorT>
-VX_FINLINE static constexpr inline VectorT VecScale(const VectorT vec, fp32 scale) {
+VX_FINLINE static constexpr VectorT VecScale(const VectorT vec, fp32 scale) {
     return VectorT {
         VX_CAST<VectorT::ValueT>(vec.x * scale), VX_CAST<VectorT::ValueT>(vec.y * scale)
     };

@@ -119,7 +119,7 @@ extern "C" long write(int, const void*, unsigned long);
 
 #define VX_UNREACHABLE() __builtin_unreachable()
 
-#define VX_FINLINE  [[gnu::always_inline]]
+#define VX_FINLINE  [[gnu::always_inline]] inline
 
 #define VX_LAUNDER($PTR) __builtin_launder($PTR);
 

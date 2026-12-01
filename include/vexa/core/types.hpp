@@ -2,8 +2,8 @@
 
 
 using nullptrT = decltype(nullptr);
-using usize = __SIZE_TYPE__;
-using isize = __PTRDIFF_TYPE__;
+using usize = decltype(sizeof(char{}));
+using isize = decltype((char*){} - (char*){});
 
 using char8 = char;
 using char16 = char16_t;
@@ -36,20 +36,29 @@ concept any_same_as = is_any_same_t<T, U...>;
 
 
 namespace typeimpl {
-    template<class T> struct IsLvalReferenceImpl { constexpr static bool value = false; };
-    template<class T> struct IsLvalReferenceImpl<T&> { constexpr static bool value = true; };
-    template<class T> struct IsLvalReferenceImpl<T&&> { constexpr static bool value = false; };
+    template<class T> struct IsLvalReferenceImpl { constexpr static bool VALUE = false; };
+    template<class T> struct IsLvalReferenceImpl<T&> { constexpr static bool VALUE = true; };
+    template<class T> struct IsLvalReferenceImpl<T&&> { constexpr static bool VALUE = false; };
 
-    template<class T> struct IsRvalReferenceImpl { constexpr static bool value = false; };
-    template<class T> struct IsRvalReferenceImpl<T&> { constexpr static bool value = false; };
-    template<class T> struct IsRvalReferenceImpl<T&&> { constexpr static bool value = true; };
+    template<class T> struct IsRvalReferenceImpl { constexpr static bool VALUE = false; };
+    template<class T> struct IsRvalReferenceImpl<T&> { constexpr static bool VALUE = false; };
+    template<class T> struct IsRvalReferenceImpl<T&&> { constexpr static bool VALUE = true; };
 
-    template<class T> struct RemoveReferenceImpl { using Type = T; };
-    template<class T> struct RemoveReferenceImpl<T&> { using Type = T; };
-    template<class T> struct RemoveReferenceImpl<T&&> { using Type = T; };
+    template<class T> struct RemoveLvalueReferenceImpl { using Type = T; };
+    template<class T> struct RemoveLvalueReferenceImpl<T&> { using Type = T; };
+
+    template<class T> struct RemoveRvalueReferenceImpl { using Type = T; };
+    template<class T> struct RemoveRvalueReferenceImpl<T&&> { using Type = T; };
+
+    template<class T> struct RemoveAllReferenceImpl { using Type = T; };
+    template<class T> struct RemoveAllReferenceImpl<T&> { using Type = T; };
+    template<class T> struct RemoveAllReferenceImpl<T&&> { using Type = T; };
 
     template<class T> struct RemoveConstImpl { using Type = T; };
     template<class T> struct RemoveConstImpl<const T> { using Type = T; };
+
+    template<class T> struct RemoveVolatileImpl { using Type = T; };
+    template<class T> struct RemoveVolatileImpl<volatile T> { using Type = T; };
 
     template<class T> struct NoDeduceImpl { using Type = T; };
 
@@ -58,16 +67,29 @@ namespace typeimpl {
 
 
 template<class T>
-using RmRef = typeimpl::RemoveReferenceImpl<T>::Type;
+using RmRef = typeimpl::RemoveLvalueReferenceImpl<T>::Type;
+
+template<class T>
+using RmRvRef = typeimpl::RemoveRvalueReferenceImpl<T>::Type;
+
+template<class T>
+using RmAllRef = typeimpl::RemoveAllReferenceImpl<T>::Type;
 
 template<class T>
 using RmConst = typeimpl::RemoveConstImpl<T>::Type;
 
 template<class T>
-constexpr bool is_lvref = typeimpl::IsLvalReferenceImpl<T>::value;
+using RmVolatile = typeimpl::RemoveVolatileImpl<T>::Type;
 
 template<class T>
-constexpr bool is_rvref = typeimpl::IsRvalReferenceImpl<T>::value;
+using RmQuals = RmVolatile<RmConst<RmAllRef<T>>>;
+
+
+template<class T>
+constexpr bool is_lvref = typeimpl::IsLvalReferenceImpl<T>::VALUE;
+
+template<class T>
+constexpr bool is_rvref = typeimpl::IsRvalReferenceImpl<T>::VALUE;
 
 template<class T>
 using NoDeduce = typeimpl::NoDeduceImpl<T>::Type;
@@ -89,22 +111,22 @@ TargetEnumType enum_conv(EnumType enumerator) {
 
 template<typename CharT>
 concept CharConcept = (
-    is_any_same_t<CharT, char8, char16, char32, unsigned char, wchar_t>
+    is_any_same_t<RmQuals<CharT>, char8, char16, char32, unsigned char, wchar_t>
 );
 
 template<typename IntT>
 concept IntConcept = (
-    is_any_same_t<IntT, int8, int16, int32, int64>
+    is_any_same_t<RmQuals<IntT>, int8, int16, int32, int64>
 );
 
 template<typename UintT>
 concept UintConcept = (
-    is_any_same_t<UintT, uint8, uint16, uint32, uint64>
+    is_any_same_t<RmQuals<UintT>, uint8, uint16, uint32, uint64>
 );
 
 template<typename FloatT>
 concept FloatConcept = (
-    is_any_same_t<FloatT, fp32, fp64>
+    is_any_same_t<RmQuals<FloatT>, fp32, fp64>
 );
 
 
