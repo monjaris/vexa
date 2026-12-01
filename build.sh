@@ -1,10 +1,14 @@
 #!/usr/bin/env sh
+
 cd "$(dirname "$0")" || exit 1
 
-MODE="release"  # or debug
-LIB="shared"  # or static
+if [ -z "$1" ] then
+    MODE="release"
 
-if [ "$1" = "dev" ]; then MODE="debug"; shift; fi
+elif [ "$1" = "dev" ]; then
+    MODE="debug"
 
-xmake config --mode="$MODE" --lib="$LIB"
+fi
+
+xmake config --mode="$MODE"
 xmake build -j16 vexa || exit $?
