@@ -318,8 +318,15 @@ const char* This::title() {
 }
 
 Vec2i This::size() {
-    SDL_GetWindowSize(m->m_window, &m_bconfig.size->x, &m_bconfig.size->y);
-    return m_bconfig.size;
+    int x, y;
+    SDL_GetWindowSize(m->m_window, &x, &y);
+    return {x, y};
+}
+
+Vec2i This::realSize() {
+    int x, y;
+    SDL_GetWindowSizeInPixels(m->m_window, &x, &y);
+    return {x, y};
 }
 
 Vec2i This::position() {

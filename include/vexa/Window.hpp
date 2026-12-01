@@ -121,6 +121,7 @@ public:
     Renderer& renderer();
     const char* title();
     Vec2i size();
+    Vec2i realSize();
     Vec2i position();
     Vec2 aspectRatio();
     bool isResizable() const;
