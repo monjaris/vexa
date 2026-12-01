@@ -16,7 +16,10 @@
 
 - remove <cmath> dependency and implement low level math utilities in vexa::math
 
-- implement namespace vexa::input
+- implement vexa::input
+
+- *OPTIONALLY* add these type traits in types.hpp:
+    is_const, is_volatile, is_pointer, is_array, is_enum, is_integral, is_floating_point, is_function
 
 - try eliminating these headers from public API:
     <optional>  -- Event.hpp
