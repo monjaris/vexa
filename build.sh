@@ -2,7 +2,7 @@
 
 cd "$(dirname "$0")" || exit 1
 
-if [ -z "$1" ] then
+if [ -z "$1" ]; then
     MODE="release"
 
 elif [ "$1" = "dev" ]; then
