@@ -2,7 +2,7 @@
 
 Modern C++23 graphics/multimedia framework on top of SDL3.
 
-Windowing, events, 2D/3D rendering, timing. Opinionated API, low boilerplate.
+Windowing, rendering, timing, image and font systems, fast rng and more.
 
 ## Requirements
 
