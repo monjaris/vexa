@@ -1,25 +1,40 @@
 # vexa
 
-Modern C++23 graphics/multimedia framework on top of SDL3.
+Modern C++23 graphics and multimedia framework on top of SDL3.
 
-Windowing, rendering, timing, image and font systems, fast rng and more.
+Windowing, rendering, timing, image and font subsystems, fast RNG and more.
 
 ## Requirements
 
 - C++23 compiler (clang/gcc)
-- [xmake](https://xmake.io)
+- [xmake](https://xmake.io) build system
 
-- thats all!
+
+\- that's all!
 
 ## Build
 
-```bash
-./build.sh dev          # debug
-./build.sh              # release
+Clone the repo.
+```sh
+git clone https://github.com/monjaris/vexa.git --depth=1 && cd ./vexa
 ```
 
-SDL3 and it's satelites are built and statically linked to vexa.
-You do not need system SDL3 package.
+With --lib flag you can choose vexa to build as **shared** or **static** library.
+With --system flag you can choose whether dependencies are **downloaded** from repos or existing ones in the **system** are used.
+```sh
+xmake config  --lib=shared --system=false  # default
+```
+
+Use build script
+```sh
+./build.sh dev          # debug
+./build.sh              # release
+
+./example-runner.sh snake  # run a fun example :)
+```
+
+SDL3 and its satellite libraries are built and statically linked into vexa.
+You don't need the SDL3 system package.
 
 Minimal example
 
@@ -62,24 +77,25 @@ int main()
 }
 ```
 
+This draws a cyan rectangle on a black screen.
+
 
 # Creating examples for vexa
 1. clone this repo
 2. find `examples.lua` file
 3. add your own example name to the `examples` list
-4. go to `examples/` directory and copy-paste `_example_template_.cpp`
-5. change file name to `<name-added-to-list>.cpp`
-6. fill example header, code an example
+4. go to `examples/` directory and copy and paste `_example_template_.cpp`
+5. rename it to `<name-added-to-list>.cpp`
+6. fill the example header and implement your example
 
 note: If you want to publish, fork the repo and do the same steps then make a PR, i will accept it!
+
 
 # Layout
 - `include/vexa/`       public headers
 - `src/`                       sources files
-- `scripts/`                 xmake related scripts
+
 
 # License (MIT)
 
 See [License](LICENSE.txt).
-
-If you use this project, a mention or credit would be greatly appreciated (but is not required beyond the license terms).
