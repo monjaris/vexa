@@ -173,13 +173,21 @@ public:
     }
 };
 
+enum class GameState {
+    Paused, Running, Over, Quit
+};
+
+enum class GameOverReason {
+    None, Won, SelfCollision
+};
+
 class Game {
     Food food;
     Snake snake;
     Window window;
 
-    bool running = true;
-    bool paused = false;
+    GameState state = GameState::Running;
+    GameOverReason game_over_reason = GameOverReason::None;
 
     void Render() {
         auto& gfx = window.renderer();
@@ -201,7 +209,8 @@ class Game {
         if (ate) {
             if (!food.Respawn(snake)) {
                 std::cout << "You won!\n";
-                running = false;
+                state = GameState::Over;
+                game_over_reason = GameOverReason::Won;
                 return;
             }
         } else {
@@ -210,7 +219,8 @@ class Game {
 
         if (snake.HitSelf()) {
             std::cout << "You died! (self collision)\n";
-            running = false;
+            game_over_reason = GameOverReason::SelfCollision;
+            state = GameState::Over;
         }
     }
 
@@ -232,40 +242,49 @@ class Game {
     void HandleEvent(Event e) {
         switch (e.type()) {
         case Event::QUIT:
-            running = false;
+            state = GameState::Quit;
             break;
 
         case Event::KEY_DOWN: {
+            if (state == GameState::Running) { // prevent queueing inputs when game is paused
+                switch (e.kb().key) {
+                    case Key::W:
+                    case Key::UP:
+                        snake.SetDirection(0, -1);
+                        break;
+
+                    case Key::A:
+                    case Key::LEFT:
+                        snake.SetDirection(-1, 0);
+                        break;
+
+                    case Key::S:
+                    case Key::DOWN:
+                        snake.SetDirection(0, 1);
+                        break;
+
+                    case Key::D:
+                    case Key::RIGHT:
+                        snake.SetDirection(1, 0);
+                        break;
+                    default:
+                        break;
+                }
+            }
             switch (e.kb().key) {
             case Key::ESC:
-                running = false;
-                break;
-
-            case Key::W:
-            case Key::UP:
-                snake.SetDirection(0, -1);
-                break;
-
-            case Key::A:
-            case Key::LEFT:
-                snake.SetDirection(-1, 0);
-                break;
-
-            case Key::S:
-            case Key::DOWN:
-                snake.SetDirection(0, 1);
-                break;
-
-            case Key::D:
-            case Key::RIGHT:
-                snake.SetDirection(1, 0);
+                state = GameState::Quit;
                 break;
 
             case Key::P:
-                paused = !paused;
-                if (paused)
+                if (state == GameState::Running) {
+                    state = GameState::Paused;
+                    window.setTitle("Snake (unpause with P)");
+                } else if (state == GameState::Paused) {
+                    state = GameState::Running;
                     snake.ResetTimer();
-                window.setTitle(paused ? "Snake (unpause with P)" : "Snake");
+                    window.setTitle("Snake");
+                }
                 break;
 
             default:
@@ -298,14 +317,14 @@ public:
 
         constexpr auto frame_time = time::Millis{16.6f};
 
-        while (running) {
+        while (state != GameState::Quit) {
             auto frame_begin = time::now();
 
             while (auto event = Event::Poll()) {
                 HandleEvent(*event);
             }
 
-            if (!paused)
+            if (state != GameState::Paused)
                 Tick();
 
             Render();
