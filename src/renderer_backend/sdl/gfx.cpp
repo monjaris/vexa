@@ -32,8 +32,8 @@ bool gfx::set_rectangle_color32(fp32 r, fp32 g, fp32 b, fp32 a) {
     return true;
 }
 bool gfx::set_rectangle_color8(uint8 r, uint8 g, uint8 b, uint8 a) {
-    g::rect_rgba[0] = r; g::rect_rgba[1] = g;
-    g::rect_rgba[2] = b; g::rect_rgba[3] = a;
+    g::rect_rgba[0] = r / 255.0f; g::rect_rgba[1] = g / 255.0f;
+    g::rect_rgba[2] = b / 255.0f; g::rect_rgba[3] = a / 255.0f;
     return true;
 }
 //
