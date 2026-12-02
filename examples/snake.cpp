@@ -226,13 +226,15 @@ public:
 
         gfx.rectFill(Rect(0, 0, WINDOW_W, WINDOW_H), Color(0, 0, 0, OVERLAY_ALPHA));
 
-        auto header_pos = text_center(font, header.c_str());
+        constexpr int32 line_step = 48;
+
+        auto header_pos = text_center(font, header.c_str(), -line_step);
 
         auto score = std::format("Score: {}", snake_length - 1);
-        auto score_pos = text_center(font, score.c_str(), 32);
+        auto score_pos = text_center(font, score.c_str(), 0);
 
         auto keys = "Press R to restart, ESC to quit";
-        auto keys_pos = text_center(font, keys, 84);
+        auto keys_pos = text_center(font, keys, line_step);
 
         gfx.drawText(font, header, header_pos, Color::WHITE);
         gfx.drawText(font, score, score_pos, Color::WHITE);
