@@ -23,7 +23,7 @@ constexpr int BOARD_H = 16;
 constexpr int WINDOW_W = 800;
 constexpr int WINDOW_H = 800;
 
-constexpr int MOVE_INTERVAL = 250; // miliseconds
+constexpr int MOVE_INTERVAL = 150; // miliseconds
 constexpr int OVERLAY_ALPHA = 145;
 
 constexpr float cell_width = (float)WINDOW_W / BOARD_W;
