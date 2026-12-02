@@ -2,12 +2,22 @@
 
 Modern C++23 graphics and multimedia framework on top of SDL3.
 
-Windowing, rendering, timing, image and font subsystems, fast RNG and more.
+
+## Features:
+
+- Window management
+- 2D rendering
+- Image and texture management
+- Font rendering
+- Event handling and input
+- Timing utilities
+- Fast pseudo-RNG
+
 
 ## Requirements
 
 - C++23 compiler (clang/gcc)
-- [xmake](https://xmake.io) build system
+- [*xmake*](https://xmake.io) build system
 
 
 \- that's all!
@@ -38,20 +48,21 @@ You don't need the SDL3 system package.
 
 Minimal example
 
-```c++
+```cpp
 #include <vexa/vexa.hpp>
 
 using namespace vexa;
 
 int main()
 {
-    // Initialize Vexa
+    // Initialize vexa with VIDEO subsystem (resources get released by an internal guard)
     initVX(Subsys::VIDEO);
 
-    // create a window with 1280x720 size and default renderer
+    // create a resizable window with 1280x720 size and default renderer
     auto window = Window{}
         .setSize({1280, 720})
         .setRenderer({})
+        .setResizable()
         .create();
 
     auto& gfx = window.renderer();
@@ -61,15 +72,25 @@ int main()
     {
         while (auto event = Event::Poll()) {
             switch (event->type()) {
+                // handle window manager close request
                 case Event::QUIT: { running = false; break; }
+
+                // handle key down event and stop running when escape is pressed
+                case Event::KEY_DOWN: {
+                    if (event->kb().key == Key::ESC) running = false;
+                    break;
+                }
+
                 default: {}
             }
         }
 
         gfx.start(Color::BLACK);
 
+        // draw a filled rectangle
         gfx.rectFill(Rect{480, 200, 320, 320}, Color::CYAN);
 
+        // present renderer content and sleep for 16ms
         gfx.finish();
         time::sleep(time::Millis(16.67));
     }
@@ -88,14 +109,17 @@ This draws a cyan rectangle on a black screen.
 5. rename it to `<name-added-to-list>.cpp`
 6. fill the example header and implement your example
 
-note: If you want to publish, fork the repo and do the same steps then make a PR, i will accept it!
+note: If you want your example publish,
+fork the repo and do the same steps and make a PR, i will accept it!
 
 
 # Layout
-- `include/vexa/`       public headers
-- `src/`                       sources files
+- `include/vexa/`       **public headers**
+- `src/`                **sources files**
+- `tests/`              **project tests**
+- `examples/`           **examples contributors made**
 
 
 # License (MIT)
 
-See [License](LICENSE.txt).
+*See* [License](LICENSE.txt).
