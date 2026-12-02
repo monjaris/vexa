@@ -114,12 +114,27 @@ void This::setSize(fp32 font_size) {
 }
 
 
+
 const char* This::path() const {
     return m.path;
 }
 
+
 fp32 This::size() const {
     return m.size;
+}
+
+
+Vec2i This::measure(const char* text) const {
+    int32 x, y;
+
+    if (TTF_MeasureString(
+        EXTERN_CAST(m.font_handle), text, cstrLen(text), 0, &x, reinterpret_cast<usize*>(&y)
+    )) {
+        log::warning(FN"Failed to measure text length", __func__);
+    }
+
+    return {x, y};
 }
 
 VX_NAMESPACE_END(vexa)

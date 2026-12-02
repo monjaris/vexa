@@ -59,6 +59,7 @@ public:
 
     const char* path() const;
     fp32 size() const;
+    Vec2i measure(const char* text) const;
 };
 
 
