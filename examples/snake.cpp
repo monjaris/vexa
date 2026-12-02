@@ -6,14 +6,14 @@
 
 \*=============================================*/
 
-#include "vexa/vexa.hpp"
 #include <cstddef>
 #include <deque>
-#include <iostream>
-#include <optional>
 #include <algorithm>
 #include <iterator>
 #include <random>
+#include <string>
+#include <format>
+#include "vexa/vexa.hpp"
 
 using namespace vexa;
 
@@ -24,11 +24,18 @@ constexpr int WINDOW_W = 800;
 constexpr int WINDOW_H = 800;
 
 constexpr int MOVE_INTERVAL = 250; // miliseconds
+constexpr int OVERLAY_ALPHA = 145;
 
 constexpr float cell_width = (float)WINDOW_W / BOARD_W;
 constexpr float cell_height = (float)WINDOW_H / BOARD_H;
 
 constexpr ColorF32 HEAD_COLOR{0.5f, 1.0f, 0.0f};
+
+Vec2 text_center(const Font& font, const char* text, int32 offset_y = 0) {
+    auto measured = font.measure(text);
+
+    return {(WINDOW_W - measured.x) / 2.0f, (WINDOW_H - measured.y) / 2.0f + offset_y};
+}
 
 struct Cell {
     int x;
@@ -138,6 +145,14 @@ public:
     void ResetTimer() {
         last_move = time::now();
     }
+
+    void Reset() {
+        self = {{BOARD_W / 2, BOARD_H / 2}};
+        dX = 1;
+        dY = 0;
+        direction_queue.clear();
+        last_move = time::now();
+    }
 };
 
 class Food {
@@ -177,13 +192,62 @@ enum class GameState { Paused, Running, Over, Quit };
 
 enum class GameOverReason { None, Won, SelfCollision };
 
+class GameOverlay {
+    Font font;
+
+public:
+    void Init() {
+        font = Font::Load("/usr/share/fonts/TTF/DejaVuSans.ttf",
+                          32); // TODO: add a font to examples dir?
+    }
+
+    void Draw(Renderer& gfx, GameState state, GameOverReason reason, std::size_t snake_length) {
+        std::string header;
+        switch (state) {
+        case GameState::Paused:
+            header = "Paused (press P to unpause)";
+            break;
+        case GameState::Over:
+            switch (reason) {
+            case GameOverReason::Won:
+                header = "You win!";
+                break;
+            case GameOverReason::SelfCollision:
+                header = "Game over!";
+                break;
+            default:
+                break;
+            }
+            break;
+
+        default:
+            return;
+        }
+
+        gfx.rectFill(Rect(0, 0, WINDOW_W, WINDOW_H), Color(0, 0, 0, OVERLAY_ALPHA));
+
+        auto header_pos = text_center(font, header.c_str());
+
+        auto score = std::format("Score: {}", snake_length - 1);
+        auto score_pos = text_center(font, score.c_str(), 32);
+
+        auto keys = "Press R to restart, ESC to quit";
+        auto keys_pos = text_center(font, keys, 84);
+
+        gfx.drawText(font, header, header_pos, Color::WHITE);
+        gfx.drawText(font, score, score_pos, Color::WHITE);
+        gfx.drawText(font, keys, keys_pos, Color::WHITE);
+    }
+};
+
 class Game {
     Food food;
     Snake snake;
     Window window;
 
     GameState state = GameState::Running;
-    GameOverReason game_over_reason = GameOverReason::None;
+    GameOverReason over_reason = GameOverReason::None;
+    GameOverlay overlay;
 
     void Render() {
         auto& gfx = window.renderer();
@@ -192,11 +256,14 @@ class Game {
         snake.Draw(gfx);
         food.Draw(gfx);
         DrawGrid();
+        overlay.Draw(gfx, state, over_reason, snake.Length());
 
         gfx.finish();
     }
 
     void Tick() {
+        if (state != GameState::Running)
+            return;
         if (!snake.Tick())
             return;
 
@@ -204,9 +271,8 @@ class Game {
 
         if (ate) {
             if (!food.Respawn(snake)) {
-                std::cout << "You won!\n";
                 state = GameState::Over;
-                game_over_reason = GameOverReason::Won;
+                over_reason = GameOverReason::Won;
                 return;
             }
         } else {
@@ -214,8 +280,7 @@ class Game {
         }
 
         if (snake.HitSelf()) {
-            std::cout << "You died! (self collision)\n";
-            game_over_reason = GameOverReason::SelfCollision;
+            over_reason = GameOverReason::SelfCollision;
             state = GameState::Over;
         }
     }
@@ -275,12 +340,14 @@ class Game {
             case Key::P:
                 if (state == GameState::Running) {
                     state = GameState::Paused;
-                    window.setTitle("Snake (unpause with P)");
                 } else if (state == GameState::Paused) {
                     state = GameState::Running;
                     snake.ResetTimer();
-                    window.setTitle("Snake");
                 }
+                break;
+
+            case Key::R:
+                Reset();
                 break;
 
             default:
@@ -295,8 +362,16 @@ class Game {
 
 public:
     Game() {
-        initVX(Subsys::VIDEO);
+        initVX(Subsys::VIDEO | Subsys::FONT);
+        overlay.Init();
         food.Respawn(snake);
+    }
+
+    void Reset() {
+        snake.Reset();
+        food.Respawn(snake);
+        state = GameState::Running;
+        over_reason = GameOverReason::None;
     }
 
     void Run() {
@@ -308,15 +383,17 @@ public:
 
         constexpr auto frame_time = time::Millis{16.6f};
 
-        while (state != GameState::Quit) {
+        while (true) {
             auto frame_begin = time::now();
 
             while (auto event = Event::Poll()) {
                 HandleEvent(*event);
             }
 
-            if (state != GameState::Paused)
-                Tick();
+            if (state == GameState::Quit)
+                break;
+
+            Tick();
 
             Render();
 
