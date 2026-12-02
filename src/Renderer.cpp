@@ -97,6 +97,8 @@ Renderer This::create(void* window_ptr) {
     IF_THEN(!build.impl->m_renderer, log::fatal(FN"{}: {}", __func__, mf_failed_to_create_renderer,
         SDL_GetError());)
 
+    SDL_SetRenderDrawBlendMode(build.impl->m_renderer, SDL_BLENDMODE_BLEND);
+
     // mark renderer is created
     build.impl->m_renderer_ever_existed = build.impl->m_init = true;
     log::info(FN"created new renderer for window [ID={}]",
