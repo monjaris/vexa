@@ -173,13 +173,9 @@ public:
     }
 };
 
-enum class GameState {
-    Paused, Running, Over, Quit
-};
+enum class GameState { Paused, Running, Over, Quit };
 
-enum class GameOverReason {
-    None, Won, SelfCollision
-};
+enum class GameOverReason { None, Won, SelfCollision };
 
 class Game {
     Food food;
@@ -248,27 +244,27 @@ class Game {
         case Event::KEY_DOWN: {
             if (state == GameState::Running) { // prevent queueing inputs when game is paused
                 switch (e.kb().key) {
-                    case Key::W:
-                    case Key::UP:
-                        snake.SetDirection(0, -1);
-                        break;
+                case Key::W:
+                case Key::UP:
+                    snake.SetDirection(0, -1);
+                    break;
 
-                    case Key::A:
-                    case Key::LEFT:
-                        snake.SetDirection(-1, 0);
-                        break;
+                case Key::A:
+                case Key::LEFT:
+                    snake.SetDirection(-1, 0);
+                    break;
 
-                    case Key::S:
-                    case Key::DOWN:
-                        snake.SetDirection(0, 1);
-                        break;
+                case Key::S:
+                case Key::DOWN:
+                    snake.SetDirection(0, 1);
+                    break;
 
-                    case Key::D:
-                    case Key::RIGHT:
-                        snake.SetDirection(1, 0);
-                        break;
-                    default:
-                        break;
+                case Key::D:
+                case Key::RIGHT:
+                    snake.SetDirection(1, 0);
+                    break;
+                default:
+                    break;
                 }
             }
             switch (e.kb().key) {
@@ -303,17 +299,12 @@ public:
         food.Respawn(snake);
     }
 
-    ~Game() {
-        // quitCores();  old api function, dont need it anymore
-    }
-
     void Run() {
-        Window _window_temp = Window{}
-                                  .setSize({WINDOW_W, WINDOW_H})
-                                  .setTitle("Snake")
-                                  .setRenderer(Renderer::Cfg{})
-                                  .create();
-        window = std::move(_window_temp);
+        window = Window{}
+                     .setSize({WINDOW_W, WINDOW_H})
+                     .setTitle("Snake")
+                     .setRenderer(Renderer::Cfg{})
+                     .create();
 
         constexpr auto frame_time = time::Millis{16.6f};
 
