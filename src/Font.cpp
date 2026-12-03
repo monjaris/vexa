@@ -128,8 +128,8 @@ fp32 This::size() const {
 Vec2i This::measure(const char* text) const {
     int32 x = 0, y = 0;
 
-    if (!TTF_MeasureString(
-        EXTERN_CAST(m.font_handle), text, cstrLen(text), 0, &x, reinterpret_cast<usize*>(&y)
+    if (!TTF_GetStringSize(
+        EXTERN_CAST(m.font_handle), text, cstrLen(text), &x, &y
     )) {
         log::warning(FN"Failed to measure text length", __func__);
     }
