@@ -25,22 +25,22 @@ Modern C++23 graphics and multimedia framework on top of SDL3.
 ## Build
 
 Clone the repo.
-```sh
+```bash
 git clone https://github.com/monjaris/vexa.git --depth=1 && cd ./vexa
 ```
 
-| Option | Description | Values |
-|-----------|---------------------|-----------------------------------|
-| \--lib    | choose library kind | **shared**[*default*], **static** |
-| \--system | system libraries | **true**, **false**[*default*]       |
+|   Option   |      Description      |               Values               |
+|------------|-----------------------|------------------------------------|
+| \--lib     | choose library kind   | **shared**(*default*), **static**  |
+| \--system  | system libraries      | **true**, **false**(*default*)     |
 
 
-```sh
-xmake config  --lib=shared --system=true  # enabling system libraries will result in way faster build but they are required to be installed.
+```bash
+xmake config  --lib=shared --system=true  # --system being enabled will make build faster but dependents must exists on system.
 ```
 
 Use the build script to hand control to xmake
-```sh
+```bash
 ./build.sh dev          # debug
 ./build.sh              # release
 
