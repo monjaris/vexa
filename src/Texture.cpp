@@ -17,6 +17,7 @@ This::Texture(Texture&& other)
     other.m = {};
 }
 
+
 Texture& This::operator= (Texture&& other) {
     if (this != address(other)) {
         SDL_DestroyTexture(EXTERN_CAST(m.texture));
@@ -26,18 +27,16 @@ Texture& This::operator= (Texture&& other) {
     return *this;
 }
 
+
 Texture This::M_Load(void* renderer_ptr, Image& image) {
     SDL_Texture* texture_handle = SDL_CreateTextureFromSurface(
         VX_CAST<SDL_Renderer*>(renderer_ptr), VX_CAST<SDL_Surface*>(image.data())
     );
+
     Texture build;
 
-    if (texture_handle == nullptr) {
+    if IS_NULL(texture_handle) {
         FN_ERR("Failed to create a texture from image [&={}]", image.data());
-    }
-    else {
-        build.m.is_loaded = true;
-        build.m.id = ++M_id_counter;
     }
 
     build.m.path = image.path();
@@ -47,23 +46,21 @@ Texture This::M_Load(void* renderer_ptr, Image& image) {
 }
 
 
-This::operator bool() const {
-    return m.is_loaded;
-}
-
 bool This::exists() const {
-    return operator bool();
+    return m.texture != nullptr;
 }
 
-uint32 This::id() const {
-    return m.id;
-}
 
 const char* This::path() const {
     return m.path;
 }
 
+
 Vec2 This::size() const {
+    if IS_NULL(m.texture) {
+        FN_ERR("{}", MSG_NULL_RESOURCE);
+    }
+
     return {
         VX_CAST<fp32>(EXTERN_CAST(m.texture)->w),
         VX_CAST<fp32>(EXTERN_CAST(m.texture)->h)
@@ -72,9 +69,13 @@ Vec2 This::size() const {
 
 
 This::~Texture() {
-    SDL_DestroyTexture(EXTERN_CAST(m.texture));
+    if (m.texture != nullptr) {
+        SDL_DestroyTexture(EXTERN_CAST(m.texture));
+    }
+
     m = {};
 }
+
 
 #undef EXTERN_CAST
 

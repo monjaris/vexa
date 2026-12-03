@@ -6,7 +6,10 @@ template<class EnumType>
 inline constexpr usize enum_len = VX_CAST<usize>(EnumType::COUNT);
 
 VX_NODISCARD constexpr usize cstrLen(const char8* cstr) {
-    usize n = 0; while (*cstr++ != '\0') ++n;
+    if IS_NULL(cstr) return 0;
+
+    usize n = 0;
+    while (*cstr++ != '\0') ++n;
     return n;
 }
 
@@ -38,7 +41,7 @@ inline consteval usize elemSize(const T&) {
 
 
 constexpr bool isCstrEqu(const char* str1, const char* str2) {
-    if (str1 == nullptr || str2 == nullptr) return false;
+    if (IS_NULL(str1) || IS_NULL(str2)) return false;
 
     usize str1_len = cstrLen(str1);
     usize str2_len = cstrLen(str2);

@@ -71,7 +71,7 @@ This::Renderer(Renderer&& other)
 
 Renderer& This::operator= (Renderer&& other) {
     if (this != &other) {
-        if (impl.get() == nullptr) {
+        if IS_NULL(impl.get()) {
             // this->~Renderer();
         }
         impl = std::move(other.impl);  other.impl = nullptr;
@@ -82,7 +82,7 @@ Renderer& This::operator= (Renderer&& other) {
 
 
 Renderer This::create(void* window_ptr) {
-    if (impl.get() == nullptr) {
+    if IS_NULL(impl.get()) {
         impl = Uptr<Impl>::Alloc();
     }
 
@@ -95,7 +95,7 @@ Renderer This::create(void* window_ptr) {
     // try creating renderer, exit with message on fail
     build.impl->m_renderer = SDL_CreateRenderer(build.impl->m_window, nullptr);
 
-    if (!build.impl->m_renderer) log::fatal(
+    if IS_NULL(build.impl->m_renderer) log::fatal(
         FN"{}: {}", __func__, mf_failed_to_create_renderer, SDL_GetError()
     );
 

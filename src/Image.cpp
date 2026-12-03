@@ -22,7 +22,7 @@ This::Image(Image&& other) : m(other.m) {
 
 Image& This::operator= (Image&& other) {
     if (this != address(other)) {
-        if (m.surface) SDL_DestroySurface(EXTERN_CAST(m.surface));
+        if (!IS_NULL(m.surface)) SDL_DestroySurface(EXTERN_CAST(m.surface));
         m = other.m;
         other.m = {};
     }
@@ -34,7 +34,7 @@ Image This::Load(const char* path) {
     Image build = {};
 
     build.m.surface = SDL_LoadSurface(path);
-    if (build.m.surface == nullptr) {
+    if IS_NULL(build.m.surface) {
         log::error(This::MSG_LOAD_FAIL_PATH, path);
     } else {
         build.m.path = path;
@@ -45,11 +45,11 @@ Image This::Load(const char* path) {
 
 
 void This::Unload(RefMut<Image> image_ref) {
-    if (image_ref.get().m.surface) {
+    if (image_ref->m.surface != nullptr) {
         SDL_DestroySurface(EXTERN_CAST(image_ref.get().m.surface));
     }
 
-    image_ref.get().m = {};
+    image_ref->m = {};
 }
 
 
@@ -79,6 +79,10 @@ const char* This::path() const {
 
 
 Vec2i This::size() const {
+    if IS_NULL(m.surface) {
+        FN_ERR("{}", MSG_NULL_RESOURCE);
+    }
+
     return {
         EXTERN_CAST(m.surface)->w,
         EXTERN_CAST(m.surface)->h

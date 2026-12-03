@@ -130,7 +130,7 @@ public:
                 config.title, config.size->x, config.size->y,
                 This::M_ToSDL3WindowFlagRuntime(config.flags->value())
             );
-            if (!m_window) log::fatal(FN"{}", __func__, ERR_CREATE_WINDOW);
+            if IS_NULL(m_window) log::fatal(FN"{}", __func__, ERR_CREATE_WINDOW);
 
             m_id = SDL_GetWindowID(m_window);
             window_ever_existed = window_exists = true;
@@ -234,7 +234,7 @@ Window This::create() {
     auto& cfg = build.m_bconfig;
 
     auto* new_window = build.m->createWindow(build.m_bconfig);
-    if (!new_window) log::fatal(FN"{}", __func__, ERR_NOT_EXIST);
+    if IS_NULL(new_window) log::fatal(FN"{}", __func__, ERR_NOT_EXIST);
     auto new_window_id = SDL_GetWindowID(new_window);
     log::info(FN"created new window [ID={}]", __func__, new_window_id);
 
@@ -433,8 +433,8 @@ Window& This::setAspectRatio(fp32 ratio) {
 }
 
 Window& This::setIcon(const char* image_path) {
-    if (image_path == nullptr) {
-        log::warning("Window::setIcon(): Can not set window icon image path to a nullptr");
+    if IS_NULL(image_path) {
+        log::warning("Window::setIcon(): Can not set window icon image path to a null <const char*>");
         return *this;
     }
 
@@ -444,7 +444,7 @@ Window& This::setIcon(const char* image_path) {
     if (m->m_window && m->window_exists) {
         auto image = Image::Load(image_path);
 
-        if (image.data() == nullptr) {
+        if IS_NULL(image.data()) {
             log::error("Window::setIcon(): failed to load icon from '{}'", image_path);
             return *this;
         }

@@ -56,6 +56,7 @@ public:
     Uptr(Uptr&& other): m_ptr(other.m_ptr) {
         other.m_ptr = nullptr;
     }
+
     // delete and move ownership
     Uptr& operator= (Uptr&& other) {
         if (this != &other) {
@@ -73,10 +74,6 @@ public:
     requires (sizeof...(Args) > 0)
     static Uptr Alloc(Args&&... args) {
         return Uptr(new T{forward<Args>(args)...});
-    }
-
-    void operator= (nullptrT null) {
-        m_ptr = null;
     }
 
     void reset(T* new_ptr = nullptr) {
@@ -120,12 +117,16 @@ class VX_NODISCARD RefMut
 public:
     explicit RefMut(T& object): m_data(&object) {}
 
+    const T& getConst() const {
+        return *m_data;
+    }
+
     T& get() {
         return *m_data;
     }
 
-    const T& getConst() const {
-        return *m_data;
+    T* operator-> () {
+        return m_data;
     }
 };
 

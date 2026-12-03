@@ -79,8 +79,8 @@ Font This::Load(const char* path, usize load_size) {
 }
 
 void This::Unload(RefMut<Font> font) {
-    TTF_CloseFont(EXTERN_CAST(font.getConst().m.font_handle));
-    font.get().m = {};
+    TTF_CloseFont(EXTERN_CAST(font.get().m.font_handle));
+    font->m = {};
 }
 
 
