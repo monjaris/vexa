@@ -95,7 +95,7 @@ int32 This::pitch() const {
 }
 
 
-bool This::resize(Vec2i new_size, Resize resize_mode) {
+Image& This::resize(Vec2i new_size, Resize resize_mode) {
     if IS_NULL(m.surface) {
         FN_ERR("{}", MSG_NULL_RESOURCE);
     }
@@ -108,13 +108,13 @@ bool This::resize(Vec2i new_size, Resize resize_mode) {
 
     if IS_NULL(new_surface) {
         FN_ERR("Failed to resize the image [&={}]", this->data());
-        return false;
+        return *this;
     }
 
     SDL_DestroySurface(EXTERN_CAST(m.surface));
     m.surface = new_surface;
 
-    return true;
+    return *this;
 }
 
 
