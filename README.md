@@ -29,13 +29,16 @@ Clone the repo.
 git clone https://github.com/monjaris/vexa.git --depth=1 && cd ./vexa
 ```
 
-With --lib flag you can choose vexa to build as **shared** or **static** library.
-With --system flag you can choose whether dependencies are **downloaded** from repos or existing ones in the **system** are used.
+| \--lib    | choose library kind | **shared**[*default*], **static** |
+| - - - - - | - - - - - - - - - - | - - - - - - - - - - - - - - - - - |
+| \--system | system libraries | **true**, **false**[*default*]       |
+
+
 ```sh
 xmake config  --lib=shared --system=false  # default
 ```
 
-Use build script
+Use the build script to hand control to xmake
 ```sh
 ./build.sh dev          # debug
 ./build.sh              # release
@@ -46,7 +49,9 @@ Use build script
 SDL3 and its satellite libraries are built and statically linked into vexa.
 You don't need the SDL3 system package.
 
-Minimal example
+
+
+# Basic example
 
 ```cpp
 #include <vexa/vexa.hpp>
@@ -55,7 +60,7 @@ using namespace vexa;
 
 int main()
 {
-    // Initialize vexa with VIDEO subsystem (resources get released by an internal guard)
+    // Initialize vexa with VIDEO subsystem (resources get released by the internal guard)
     initVX(Subsys::VIDEO);
 
     // create a resizable window with 1280x720 size and default renderer
