@@ -71,8 +71,10 @@ public:
     Vec2i size() const;
     int32 pitch() const;
 
-    bool resize(Vec2i new_size, Resize resize_mode = Resize::LINEAR);
-    bool rotate(Angle radians);
+    Image& resize(Vec2i new_size, Resize resize_mode = Resize::LINEAR);
+    Image& rotate(Angle radians);
+    Image& mirror();
+    Image& flip();
 };
 
 

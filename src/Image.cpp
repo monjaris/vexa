@@ -118,7 +118,7 @@ bool This::resize(Vec2i new_size, Resize resize_mode) {
 }
 
 
-bool This::rotate(Angle angle) {
+Image& This::rotate(Angle angle) {
     if IS_NULL(m.surface) {
         FN_ERR("{}", MSG_NULL_RESOURCE);
     }
@@ -130,15 +130,36 @@ bool This::rotate(Angle angle) {
 
     if IS_NULL(new_surface) {
         FN_ERR("Failed to rotate the image [&={}]", this->data());
-        return false;
+        return *this;
     }
 
     SDL_DestroySurface(EXTERN_CAST(m.surface));
     m.surface = new_surface;
 
-    return true;
+    return *this;
 }
 
+
+Image& This::mirror() {
+    if IS_NULL(m.surface) {
+        FN_ERR("{}", MSG_NULL_RESOURCE);
+    }
+
+    (void)SDL_FlipSurface(EXTERN_CAST(m.surface), SDL_FLIP_HORIZONTAL);
+
+    return *this;
+}
+
+
+Image& This::flip() {
+    if IS_NULL(m.surface) {
+        FN_ERR("{}", MSG_NULL_RESOURCE);
+    }
+
+    (void)SDL_FlipSurface(EXTERN_CAST(m.surface), SDL_FLIP_VERTICAL);
+
+    return *this;
+}
 
 
 #undef EXTERN_CAST
