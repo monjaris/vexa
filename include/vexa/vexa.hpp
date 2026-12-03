@@ -53,4 +53,3 @@ VX_NAMESPACE_END(vexa)
 
 
 #undef IS_NULL
-#undef IF_THEN

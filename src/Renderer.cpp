@@ -89,13 +89,15 @@ Renderer This::create(void* window_ptr) {
     Renderer build = {};
     build.m_bconfig = m_bconfig;
 
-    IF_THEN(impl->m_init, log::error(FN"{}", __func__, me_couldnt_create_renderer_already_exists);)
+    if (impl->m_init) log::error(FN"{}", __func__, me_couldnt_create_renderer_already_exists);
 
     build.impl->m_window = (SDL_Window*)window_ptr;
     // try creating renderer, exit with message on fail
     build.impl->m_renderer = SDL_CreateRenderer(build.impl->m_window, nullptr);
-    IF_THEN(!build.impl->m_renderer, log::fatal(FN"{}: {}", __func__, mf_failed_to_create_renderer,
-        SDL_GetError());)
+
+    if (!build.impl->m_renderer) log::fatal(
+        FN"{}: {}", __func__, mf_failed_to_create_renderer, SDL_GetError()
+    );
 
     SDL_SetRenderDrawBlendMode(build.impl->m_renderer, SDL_BLENDMODE_BLEND);
 

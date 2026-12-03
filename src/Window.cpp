@@ -130,7 +130,7 @@ public:
                 config.title, config.size->x, config.size->y,
                 This::M_ToSDL3WindowFlagRuntime(config.flags->value())
             );
-            IF_THEN(!m_window,   log::fatal(FN"{}", __func__, ERR_CREATE_WINDOW);)
+            if (!m_window) log::fatal(FN"{}", __func__, ERR_CREATE_WINDOW);
 
             m_id = SDL_GetWindowID(m_window);
             window_ever_existed = window_exists = true;
@@ -234,13 +234,14 @@ Window This::create() {
     auto& cfg = build.m_bconfig;
 
     auto* new_window = build.m->createWindow(build.m_bconfig);
-    IF_THEN (!new_window,   log::fatal(FN"{}", __func__, ERR_NOT_EXIST);)
+    if (!new_window) log::fatal(FN"{}", __func__, ERR_NOT_EXIST);
     auto new_window_id = SDL_GetWindowID(new_window);
     log::info(FN"created new window [ID={}]", __func__, new_window_id);
 
-    IF_THEN(!build.m->createInputCtx(),
-        log::error(FN"{} [ID={}]", __func__, ERR_CREATE_INPUT_CTX, new_window_id);
+    if (!build.m->createInputCtx()) log::error(
+        FN"{} [ID={}]", __func__, ERR_CREATE_INPUT_CTX, new_window_id
     );
+
 
     if (cfg.title.isSet())
         build.setTitle(cfg.title);
@@ -298,18 +299,18 @@ uint32 This::id() const {
 
 
 Renderer& This::renderer() {
-    IF_THEN(!m.data(),
-        log::fatal(FN"{}", __func__, ERR_NEVER_EXIST);
-    );
-    IF_THEN(!m->window_ever_existed,
-        log::fatal(FN"{}", __func__, ERR_NEVER_EXIST);
-    )
-    IF_THEN(!m->window_exists,
-        log::fatal(FN"{}", __func__, ERR_NOT_EXIST);
-    )
-    IF_THEN(!m->renderer.exists(),
-        log::fatal(FN"{}", __func__, ERR_RENDERER_NOT_EXIST);
-    )
+    if (!m.data())
+    log::fatal(FN"{}", __func__, ERR_NEVER_EXIST);
+
+    if (!m->window_ever_existed)
+    log::fatal(FN"{}", __func__, ERR_NEVER_EXIST);
+
+    if (!m->window_exists)
+    log::fatal(FN"{}", __func__, ERR_NOT_EXIST);
+
+    if (!m->renderer.exists())
+    log::fatal(FN"{}", __func__, ERR_RENDERER_NOT_EXIST);
+
     return m->renderer;
 }
 
@@ -442,14 +443,17 @@ Window& This::setIcon(const char* image_path) {
 
     if (m->m_window && m->window_exists) {
         auto image = Image::Load(image_path);
-        IF_THEN(image.data() == nullptr,
+
+        if (image.data() == nullptr) {
             log::error("Window::setIcon(): failed to load icon from '{}'", image_path);
             return *this;
-        )
+        }
 
-        IF_THEN(SDL_SetWindowIcon(m->m_window, VX_CAST<SDL_Surface*>(image.data())) == false,
-            log::error("Window::setIcon(): failed to set icon from '{}': {}", image_path, SDL_GetError());
-        )
+        if (SDL_SetWindowIcon(m->m_window, VX_CAST<SDL_Surface*>(image.data())) == false) {
+            log::error(
+                "Window::setIcon(): failed to set icon from '{}': {}", image_path, SDL_GetError()
+            );
+        }
     }
 
     return *this;

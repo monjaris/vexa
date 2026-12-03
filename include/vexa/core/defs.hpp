@@ -11,11 +11,6 @@ namespace vexa {
     #define IS_NULL($PTR) (($PTR) == nullptr)
 #endif
 
-#if !defined IF_THEN
-    #define IF_THEN($CONDITION, $STATEMENT) if(($CONDITION)) { VX_PP_STMT($STATEMENT) }
-#endif
-
-
 
 #define VX_NAMESPACE_BEGIN($NAME) namespace $NAME {
 #define VX_NAMESPACE_END($NS_NAME_OPTIN) }
