@@ -10,7 +10,7 @@ examples = {
 for _, name in ipairs(examples) do
     target(name)
     set_kind("binary")
-    add_files("examples/".. name ..".cpp")
+    add_files("examples/".. name .. "/" .. name ..".cpp")
     add_deps("vexa")
     target_end()
 end
