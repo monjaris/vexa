@@ -15,6 +15,7 @@ namespace internal {
 namespace intern = internal;
 
 
+// This function doesnt affect log::fatal()'s behaviour
 inline void setEnabled(bool yes) {
     intern::logging_enabled = yes;
 }
@@ -73,15 +74,15 @@ inline void error(tfmt::format_string<Args...> fmt, Args&&... args) {
     tfmt::print(stderr, ERROR_PREFIX);
     tfmt::print(stderr, fmt, mem::forward<Args>(args)...);
     tfmt::print(stderr, ERROR_POSTFIX);
-    fflush(stdout);
+    fflush(stderr);
 }
 
 template<int32 ret=1, class... Args>
 inline void fatal(tfmt::format_string<Args...> fmt, Args&&... args) {
-    if (!intern::logging_enabled) return;
     tfmt::print(stderr, "{}{}{}",
         FATAL_PREFIX, tfmt::format(fmt, mem::forward<Args>(args)...), FATAL_POSTFIX
     );
+
     ::exit(ret);
 }
 
