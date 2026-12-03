@@ -29,13 +29,14 @@ Clone the repo.
 git clone https://github.com/monjaris/vexa.git --depth=1 && cd ./vexa
 ```
 
+| Option | Description | Values |
+|-----------|---------------------|-----------------------------------|
 | \--lib    | choose library kind | **shared**[*default*], **static** |
-| - - - - - | - - - - - - - - - - | - - - - - - - - - - - - - - - - - |
 | \--system | system libraries | **true**, **false**[*default*]       |
 
 
 ```sh
-xmake config  --lib=shared --system=false  # default
+xmake config  --lib=shared --system=true  # enabling system libraries will result in way faster build but they are required to be installed.
 ```
 
 Use the build script to hand control to xmake
