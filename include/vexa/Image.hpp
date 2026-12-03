@@ -63,13 +63,13 @@ public:
     // Unload referenced image from memory
     static void Unload(RefMut<Image> image_ref);
 
-    bool operator== (const Image& other) const;
+    VX_NODISCARD bool operator== (const Image& other) const;
 
 
-    void* data();
-    const char* path() const;
+    VX_NODISCARD void* data();
+    VX_NODISCARD const char* path() const;
     Vec2i size() const;
-    int32 pitch() const;
+    VX_NODISCARD int32 pitch() const;
 
     Image& resize(Vec2i new_size, Resize resize_mode = Resize::LINEAR);
     Image& rotate(Angle radians);
