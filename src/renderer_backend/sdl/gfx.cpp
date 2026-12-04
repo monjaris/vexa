@@ -44,16 +44,15 @@ bool gfx::set_circle_color32(fp32 r, fp32 g, fp32 b, fp32 a) {
 }
 //
 bool gfx::set_brush_color32(
-    SDL_Renderer* renderer_ptr, fp32 r, fp32 g, fp32 b, fp32 a
+    void* renderer_ptr, fp32 r, fp32 g, fp32 b, fp32 a
 ){
     return SDL_SetRenderDrawColorFloat(SDL_REND, r, g, b, a);
 }
 bool gfx::set_brush_color8(
-    SDL_Renderer* renderer_ptr, uint8 r, uint8 g, uint8 b, uint8 a
+    void* renderer_ptr, uint8 r, uint8 g, uint8 b, uint8 a
 ){
     return SDL_SetRenderDrawColor(SDL_REND, r, g, b, a);
 }
-
 
 
 

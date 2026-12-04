@@ -1,9 +1,4 @@
 #include "vexa/core/config.hpp"
-
-// forward decl
-struct SDL_Renderer;
-
-
 VX_NAMESPACE_BEGIN(vexa::gfx)
 
 
@@ -14,9 +9,8 @@ bool set_rectangle_color32(fp32 r, fp32 g, fp32 b, fp32 a);
 bool set_rectangle_color8(uint8 r, uint8 g, uint8 b, uint8 a);
 bool set_circle_color32(fp32 r, fp32 g, fp32 b, fp32 a);
 //
-bool set_brush_color32(SDL_Renderer* renderer_ptr, fp32 r, fp32 g, fp32 b, fp32 a);
-bool set_brush_color8(SDL_Renderer* renderer_ptr, uint8 r, uint8 g, uint8 b, uint8 a);
-
+bool set_brush_color32(void* renderer_ptr, fp32 r, fp32 g, fp32 b, fp32 a);
+bool set_brush_color8(void* renderer_ptr, uint8 r, uint8 g, uint8 b, uint8 a);
 
 
 //
