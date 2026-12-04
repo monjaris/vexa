@@ -11,7 +11,6 @@ VX_NAMESPACE_BEGIN(vexa)
 using This = Image;
 
 
-
 This::~Image() {
     Unload(RefMut{*this});
 }
