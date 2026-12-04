@@ -36,7 +36,8 @@ git clone https://github.com/monjaris/vexa.git --depth=1 && cd ./vexa
 
 
 ```bash
-xmake config  --lib=shared --system=true  # --system being enabled will make build faster but dependents must exists on system.
+# --system being enabled will make build faster but dependents must exists on system.
+xmake config  --lib=shared --system=true  # default behaviour
 ```
 
 Use the build script to hand control to xmake
