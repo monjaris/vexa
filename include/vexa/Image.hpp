@@ -39,10 +39,10 @@ class VX_NODISCARD Image
 public:
 
     enum class Resize {
-        NONE,
-        LINEAR,
-        NEAREST,
-        PIXELS
+        NONE = -1,  //match sdl3's values
+        LINEAR = 1,
+        NEAREST = 0,
+        PIXELS = 2
     };
 
 
