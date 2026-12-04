@@ -34,7 +34,9 @@ add_requires("libsdl3", {system = get_config("system")})
 add_requires("libsdl3_ttf", {system = get_config("system")})
 
 add_repositories("mj-xrepo https://github.com/monjaris/mj-xrepo")
-add_requires("tiny-fmt", {public = true})
+add_requires("tiny-fmt", {system = true})
+add_requires("preluder", {system = true})
+
 
 --- CONFIG
 add_rules("mode.debug", "mode.release");
@@ -65,9 +67,10 @@ target("vexa")
     add_files("src/renderer_backend/sdl/gfx.cpp")
     add_headerfiles("include/(vexa/**.hpp)")
 
-    add_packages("tiny-fmt", {public = true})
     add_packages("libsdl3")
     add_packages("libsdl3_ttf")
+    add_packages("tiny-fmt", {public = true})
+    add_packages("preluder", {public = true})
     add_shflags("-Wl,--no-undefined")
 
     after_build(function(target)
