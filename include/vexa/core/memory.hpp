@@ -17,20 +17,20 @@ constexpr T* address(const T& obj) {
 
 
 template<typename T>
-constexpr RmRef<T>&& move(T&& value) {
-    return VX_CAST<RmRef<T>&&>(value);
+constexpr RmLvRef<T>&& move(T&& value) {
+    return VX_CAST<RmLvRef<T>&&>(value);
 }
 
 
 template<typename T>
-constexpr T&& forward(RmRef<T>& value) {
+constexpr T&& forward(RmLvRef<T>& value) {
     return VX_CAST<T&&>(value);
 }
 // must overload
 template<typename T>
-constexpr T&& forward(RmRef<T>&& value)
+constexpr T&& forward(RmLvRef<T>&& value)
 {
-    static_assert(!is_lvref<T>);
+    static_assert(!is_lv_ref<T>);
     return VX_CAST<T&&>(value);
 }
 

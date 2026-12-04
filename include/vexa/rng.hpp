@@ -40,13 +40,13 @@ public:
 };
 
 template<IntConcept T>
-extern T random(NoDeduce<T> min, NoDeduce<T> max);
+extern T random(WrapType<T> min, WrapType<T> max);
 
 template<UintConcept T>
-extern T random(NoDeduce<T> min, NoDeduce<T> max);
+extern T random(WrapType<T> min, WrapType<T> max);
 
 template<FloatConcept T>
-extern T random(NoDeduce<T> min, NoDeduce<T> max);
+extern T random(WrapType<T> min, WrapType<T> max);
 
 
 VX_NAMESPACE_END(rng)

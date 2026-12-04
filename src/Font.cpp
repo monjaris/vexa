@@ -86,7 +86,7 @@ void This::Unload(RefMut<Font> font) {
 
 Image This::createImage(const char* text, Color bg, Color fg) {
     SDL_Surface* surface = TTF_RenderText_Shaded(
-        EXTERN_CAST(m.font_handle), text, cstrLen(text),
+        EXTERN_CAST(m.font_handle), text, strLen(text),
         {fg.r, fg.g, fg.b, fg.a},
         {bg.r, bg.g, bg.b, bg.a}
     );
@@ -129,7 +129,7 @@ Vec2i This::measure(const char* text) const {
     int32 x = 0, y = 0;
 
     if (!TTF_GetStringSize(
-        EXTERN_CAST(m.font_handle), text, cstrLen(text), &x, &y
+        EXTERN_CAST(m.font_handle), text, strLen(text), &x, &y
     )) {
         log::warning(FN"Failed to measure text length", __func__);
     }

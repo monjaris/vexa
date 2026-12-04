@@ -20,7 +20,7 @@ public:
     class ActiveKeysState {
         friend ActiveKeysState ActiveKeys();
         bool key_data[VX_CAST<usize>(Key::COUNT)] = {};
-        enum_t<KeyMod> mod_data = 0;
+        EnumBaseT<KeyMod> mod_data = 0;
 
     public:
         struct Proxy {
@@ -53,7 +53,7 @@ public:
         }
 
         bool* keyData() { return key_data; }
-        enum_t<KeyMod>& modData() { return mod_data; }
+        EnumBaseT<KeyMod>& modData() { return mod_data; }
     };
 
 
@@ -366,7 +366,7 @@ private:
     } m;
 
 
-    static void M_Fill(Event& ev, enum_t<Type> ev_type, uint64 ev_date);
+    static void M_Fill(Event& ev, EnumBaseT<Type> ev_type, uint64 ev_date);
     void m_toVexaEvent(void* sdl_event);
 
 

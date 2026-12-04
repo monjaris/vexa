@@ -228,12 +228,11 @@ Event& This::operator= (Event&&) = default;
 
 
 
-
 This::ActiveKeysState This::ActiveKeys() {
     ActiveKeysState aks;
 
     // copy sdl keyboard state to internal buffer
-    std::copy_n(SDL_GetKeyboardState(nullptr), enum_v(Key::COUNT), aks.keyData());
+    std::copy_n(SDL_GetKeyboardState(nullptr), enumerVal(Key::COUNT), aks.keyData());
 
     // copy sdl key modifier state to internal variable
     aks.modData() = SDL_GetModState();
@@ -243,7 +242,7 @@ This::ActiveKeysState This::ActiveKeys() {
 
 
 
-void This::M_Fill(Event& ev, enum_t<Type> ev_type, uint64 ev_date) {
+void This::M_Fill(Event& ev, EnumBaseT<Type> ev_type, uint64 ev_date) {
     namespace i = internal;
 
     switch (ev.m_type)

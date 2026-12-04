@@ -68,7 +68,7 @@ public:
     Mode mode();
 
     void start();  // sets color black
-    void start(nullptrT null);  // edge-case, if you really want to keep the last used brush color
+    void start(nullptr_t null);  // edge-case, if you really want to keep the last used brush color
     void start(Color color);
     void start(ColorF32 color);
     void finish();

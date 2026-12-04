@@ -7,8 +7,8 @@ inline VX_NAMESPACE_BEGIN(vec)
 
 template<class T>
 concept VectorConcept = requires(T t) {
-    { t.x } -> types::NumericConcept;
-    { t.y } -> types::NumericConcept;
+    { t.x } -> NumericConcept;
+    { t.y } -> NumericConcept;
 
     // NOTE: some functions may depend on T::ValueT typename
 };

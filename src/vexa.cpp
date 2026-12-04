@@ -44,7 +44,7 @@ void quitSubsystems() {
     if (vx_init) {
         vx_init = false;
 
-        using subsys_int = enum_t<Subsys>;
+        using subsys_int = EnumBaseT<Subsys>;
         subsys_int subsys = toSDLSubsys(vx_subsystems.value());
 
         if (subsys & VX_CAST<subsys_int>(FONT)) {
@@ -75,7 +75,7 @@ bool initVX(Subsys initial_subsystems) {
         log::info("Initializing vexa-{}", VX_VERSION);
         // log::info("initVX(): working-directory: {}", os::cwd().data());
 
-        using subsys_int = enum_t<Subsys>;
+        using subsys_int = EnumBaseT<Subsys>;
         subsys_int subsys = toSDLSubsys(vx_subsystems.value());
 
         if (subsys & VX_CAST<subsys_int>(FONT)) {

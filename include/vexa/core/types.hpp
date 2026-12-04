@@ -1,7 +1,7 @@
 #pragma once
 
 
-using nullptrT = decltype(nullptr);
+using nullptr_t = decltype(nullptr);
 using usize = decltype(sizeof(char{}));
 using isize = decltype((char*){} - (char*){});
 

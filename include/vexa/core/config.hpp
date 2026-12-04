@@ -1,10 +1,34 @@
 #pragma once
+#include "preluder/types.hpp"
+#include "preluder/typeutils.hpp"
+#include "preluder/concepts.hpp"
 
-namespace vexa {
-    inline namespace types {
-        #include "types.hpp"
-    }
+
+namespace vexa
+{
+    using namespace prelude::typeutils;
+    using namespace prelude::concepts;
+
+    using prelude::types::char16;
+    using prelude::types::char32;
+
+    using prelude::types::int8;
+    using prelude::types::int16;
+    using prelude::types::int32;
+    using prelude::types::int64;
+
+    using prelude::types::uint8;
+    using prelude::types::uint16;
+    using prelude::types::uint32;
+    using prelude::types::uint64;
+    using prelude::types::usize;
+
+    using prelude::types::nullptr_t;
+
+    using fp32 = prelude::types::real32;
+    using fp64 = prelude::types::real64;
 }
+
 
 
 #if !defined IS_NULL

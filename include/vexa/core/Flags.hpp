@@ -8,7 +8,7 @@ template<typename T>
 class VX_NODISCARD Flags {
 public:
     using ValueT = T;
-    using EnumT = enum_t<ValueT>;
+    using EnumT = EnumBaseT<ValueT>;
 
 private:
     using This = Flags;
@@ -26,7 +26,7 @@ public:
         return m_value;
     }
     VX_NODISCARD constexpr EnumT intValue() const {
-        return VX_CAST<enum_t<ValueT>>(m_value);
+        return VX_CAST<EnumBaseT<ValueT>>(m_value);
     }
 
     //  has/has-not  //

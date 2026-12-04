@@ -167,7 +167,7 @@ void This::start() {
     SDL_RenderClear(impl->m_renderer);
 }
 //
-void This::start(nullptrT) {
+void This::start(nullptr_t) {
     SDL_RenderClear(impl->m_renderer);
 }
 // overload for clearing with Color8

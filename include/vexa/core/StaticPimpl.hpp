@@ -4,10 +4,6 @@
 VX_NAMESPACE_BEGIN(vexa)
 
 
-namespace internal {
-    enum class Byte : uint8 {};
-};
-
 
 template<
     // An incomplete type we statically implement
@@ -21,9 +17,11 @@ template<
 >
 class StaticPimpl
 {
+    enum class Byte : uint8 {};
+
     static constexpr usize m_size = storage_size;
 
-    alignas(alignment) internal::Byte m_data[m_size];
+    alignas(alignment) Byte m_data[m_size];
     bool m_constructed = false;
 
     ImplT* mGet() { return VX_LAUNDER(reinterpret_cast<ImplT*>(m_data)); }

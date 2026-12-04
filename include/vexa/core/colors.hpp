@@ -3,13 +3,14 @@
 VX_NAMESPACE_BEGIN(vexa)
 inline VX_NAMESPACE_BEGIN(colors)
 
+
 // class declarations
-template <typename T> requires (is_same_t<uint8, T> || is_same_t<fp32, T>) struct ColorBase;
+template <typename T> requires (is_same<uint8, T> || is_same<fp32, T>) struct ColorBase;
 struct ColorF32;  struct Color;  // both derives from ColorBase template
 
 
 template <typename T>
-requires (is_same_t<uint8, T> || is_same_t<fp32, T>)
+requires (is_same<uint8, T> || is_same<fp32, T>)
 struct ColorBase {
     T r, g, b, a;
 
@@ -87,7 +88,7 @@ struct ColorF32 : ColorBase<fp32> {
 
 template<class T>
 concept ColorConcept = (
-    is_same_t<Color, T> || is_same_t<ColorF32, T>
+    is_same<Color, T> || is_same<ColorF32, T>
 );
 
 

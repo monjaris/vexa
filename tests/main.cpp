@@ -96,7 +96,7 @@ int main()
         const char* text = "Hello, World!";
 
         const Vec2 text_pos = {
-            win_w/2.f - font.size()*cstrLen("Hello, World!")/3,
+            win_w/2.f - font.size()*strLen("Hello, World!")/3,
             static_cast<fp32>(win_h) * 0.8f
         };
 

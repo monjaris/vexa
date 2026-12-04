@@ -51,7 +51,7 @@ class VX_NODISCARD Duration
 {
     ValueType m_nanos = 0;
 
-    constexpr Duration([[maybe_unused]] nullptrT, ValueType nanos)
+    constexpr Duration([[maybe_unused]] nullptr_t, ValueType nanos)
         : m_nanos(nanos)
     {}
 

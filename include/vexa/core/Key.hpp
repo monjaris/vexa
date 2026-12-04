@@ -296,9 +296,9 @@ enum class Keycode : uint32
 
 
 
-using KeyModValueT = enum_t<KeyMod>;
-using KeyValueT = enum_t<Key>;
-using KeycodeValueT = enum_t<Keycode>;
+using KeyModValueT = EnumBaseT<KeyMod>;
+using KeyValueT = EnumBaseT<Key>;
+using KeycodeValueT = EnumBaseT<Keycode>;
 
 
 

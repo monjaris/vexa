@@ -181,7 +181,7 @@ enum Window::Trait : uint64 {
 };
 
 
-VX_GEN_BITOPS(Window::Trait, enum_t<Window::Trait>);
+VX_GEN_BITOPS(Window::Trait, EnumBaseT<Window::Trait>);
 
 
 VX_NAMESPACE_END(vexa)

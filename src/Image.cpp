@@ -107,7 +107,7 @@ Image& This::resize(Vec2i new_size, Resize resize_mode) {
     SDL_Surface* new_surface = SDL_ScaleSurface(
         EXTERN_CAST(m.surface),
         new_size.x, new_size.y,
-        enum_conv<SDL_ScaleMode>(resize_mode)
+        enumerConv<SDL_ScaleMode>(resize_mode)
     );
 
     if IS_NULL(new_surface) {

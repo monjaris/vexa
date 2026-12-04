@@ -1,25 +1,24 @@
 #include <random>
 #include "vexa/rng.hpp"
+VX_NAMESPACE_BEGIN(vexa::rng)
 
-VX_NAMESPACE_BEGIN(vexa)
-VX_NAMESPACE_BEGIN(rng)
 
 template<IntConcept T>
-T random(NoDeduce<T> min, NoDeduce<T> max) {
+T random(WrapType<T> min, WrapType<T> max) {
     thread_local static auto rng = std::mt19937_64{std::random_device{}()};
     std::uniform_int_distribution<T> dist{min, max};
     return dist(rng);
 }
 
 template<UintConcept T>
-T random(NoDeduce<T> min, NoDeduce<T> max) {
+T random(WrapType<T> min, WrapType<T> max) {
     thread_local static auto rng = std::mt19937_64{std::random_device{}()};
     std::uniform_int_distribution<T> dist{min, max};
     return dist(rng);
 }
 
 template<FloatConcept T>
-T random(NoDeduce<T> min, NoDeduce<T> max) {
+T random(WrapType<T> min, WrapType<T> max) {
     thread_local static auto rng = std::mt19937_64{std::random_device{}()};
     std::uniform_real_distribution<T> dist{min, max};
     return dist(rng);
@@ -28,7 +27,7 @@ T random(NoDeduce<T> min, NoDeduce<T> max) {
 
 // Instantiate templates here
 #define INST_TEMPLATE_RANDOM($TYPE) \
-    template $TYPE random<$TYPE>(NoDeduce<$TYPE>, NoDeduce<$TYPE>);
+    template $TYPE random<$TYPE>(WrapType<$TYPE>, WrapType<$TYPE>);
 
 INST_TEMPLATE_RANDOM(int8)
 INST_TEMPLATE_RANDOM(int16)
@@ -46,5 +45,4 @@ INST_TEMPLATE_RANDOM(fp64)
 
 #undef INST_TEMPLATE_RANDOM
 
-VX_NAMESPACE_END(rng)
-VX_NAMESPACE_END(vexa)
+VX_NAMESPACE_END(vexa::rng)

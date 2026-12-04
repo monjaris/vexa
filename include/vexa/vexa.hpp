@@ -46,7 +46,7 @@ time::Nanos Uptime();
 
 
 // generate bit operators for Subsys enum
-VX_GEN_BITOPS(Subsys, enum_t<Subsys>);
+VX_GEN_BITOPS(Subsys, EnumBaseT<Subsys>);
 
 
 VX_NAMESPACE_END(vexa)

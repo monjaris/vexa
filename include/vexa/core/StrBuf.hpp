@@ -5,7 +5,7 @@
 VX_NAMESPACE_BEGIN(vexa)
 
 
-template<usize size, typename CharType = char8>
+template<usize size, typename CharType = char>
 requires CharConcept<CharType> && (size > 0)
 class VX_NODISCARD StrBuf
 {
@@ -19,7 +19,7 @@ public:
     constexpr ~StrBuf() = default;
 
     constexpr StrBuf(const CharT* cstr) {
-        m_len = cstrLen(cstr);
+        m_len = strLen(cstr);
 
         if (m_len >= size) m_len = size - 1;
 
