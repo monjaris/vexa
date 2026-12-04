@@ -18,8 +18,14 @@
 
 - implement vexa::input
 
+
+- *TESTS* add/rewrite test files for these classes, with consistent testing framework:
+    : Window, Image, Texture, Font
+
+
 - *OPTIONALLY* add these type traits in types.hpp:
     is_const, is_volatile, is_pointer, is_array, is_enum, is_integral, is_floating_point, is_function
+
 
 - try eliminating these headers from public API:
     <optional>  -- Event.hpp
