@@ -38,7 +38,7 @@ class VX_NODISCARD Image
 
 public:
 
-    enum class Resize {
+    enum class VX_NODISCARD Resize {
         NONE = -1,  //match sdl3's values
         LINEAR = 1,
         NEAREST = 0,
@@ -75,6 +75,8 @@ public:
     Image& rotate(Angle radians);
     Image& mirror();
     Image& flip();
+
+    Image clone();
 };
 
 

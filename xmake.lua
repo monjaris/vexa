@@ -85,6 +85,7 @@ target("bench")  add_files("tests/bench.cpp")  add_deps("vexa")
 target("sdl")  add_files("tests/sdl3.cpp")  add_deps("vexa")  add_packages("libsdl3")
 target("font")  add_files("tests/font.cpp")  add_deps("vexa")
 target("time")  add_files("tests/time.cpp")  add_deps("vexa")
+target("image")  add_files("tests/image.cpp")  add_deps("vexa")
 
 --- EXAMPLES
 includes("examples.lua")

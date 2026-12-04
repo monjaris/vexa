@@ -166,6 +166,19 @@ Image& This::flip() {
 }
 
 
+Image This::clone() {
+    if IS_NULL(m.surface) {
+        FN_ERR("{}", MSG_NULL_RESOURCE);
+    }
+
+    Image image;
+    image.m.surface = SDL_DuplicateSurface(EXTERN_CAST(m.surface));
+    image.m.path = m.path;
+
+    return image;
+}
+
+
 #undef EXTERN_CAST
 
 VX_NAMESPACE_END(vexa)
