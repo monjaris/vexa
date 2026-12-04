@@ -1,5 +1,5 @@
 #pragma once
-#include "defs.hpp"
+#include "config.hpp"
 #include "vexa/core/utils.hpp"
 #include "vexa/core/math.hpp"
 #include "vexa/core/memory.hpp"

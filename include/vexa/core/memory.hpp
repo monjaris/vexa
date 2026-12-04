@@ -1,5 +1,5 @@
 #pragma once
-#include "defs.hpp"
+#include "config.hpp"
 VX_NAMESPACE_BEGIN(vexa)
 inline VX_NAMESPACE_BEGIN(mem)
 
@@ -97,6 +97,7 @@ public:
 };
 
 
+
 template<class T>
 class VX_NODISCARD Ref
 {
@@ -107,6 +108,7 @@ public:
 
     VX_NODISCARD const T& get() const { return *m_data; }
 };
+
 
 
 template<class T>

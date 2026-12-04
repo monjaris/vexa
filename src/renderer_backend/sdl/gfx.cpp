@@ -9,7 +9,7 @@ constexpr vexa::fp32 PI32 = 3.14159265f;
 
 VX_NAMESPACE_BEGIN(vexa)
 
-#define SDL_REND ((SDL_Renderer*)renderer_ptr)
+#define SDL_REND (static_cast<SDL_Renderer*>(renderer_ptr))
 
 
 namespace global_state {

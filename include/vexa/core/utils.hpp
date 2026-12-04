@@ -1,5 +1,5 @@
 #pragma once
-#include "defs.hpp"
+#include "config.hpp"
 VX_NAMESPACE_BEGIN(vexa)
 
 template<class EnumType>

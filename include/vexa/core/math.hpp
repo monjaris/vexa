@@ -1,6 +1,6 @@
 #pragma once
 #include <cmath>
-#include "defs.hpp"
+#include "config.hpp"
 VX_NAMESPACE_BEGIN(vexa)
 VX_NAMESPACE_BEGIN(math)
 

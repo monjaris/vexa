@@ -65,7 +65,7 @@ This::~Renderer() = default;
 This::Renderer(Renderer&& other)
     : impl(std::move(other.impl))
 {
-    other.impl = nullptr;
+    other.impl.reset(nullptr);
     m_bconfig = other.m_bconfig;
 }
 
@@ -74,7 +74,7 @@ Renderer& This::operator= (Renderer&& other) {
         if IS_NULL(impl.get()) {
             // this->~Renderer();
         }
-        impl = std::move(other.impl);  other.impl = nullptr;
+        impl = std::move(other.impl);  other.impl.reset(nullptr);
         m_bconfig = other.m_bconfig;
     }
     return *this;

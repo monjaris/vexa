@@ -1,8 +1,9 @@
 #pragma once
 #include <cstring>
-#include "vexa/core/defs.hpp"
-#include "vexa/core/utils.hpp"
+#include "config.hpp"
+#include "utils.hpp"
 VX_NAMESPACE_BEGIN(vexa)
+
 
 template<usize size, typename CharType = char8>
 requires CharConcept<CharType> && (size > 0)

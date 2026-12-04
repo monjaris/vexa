@@ -1,4 +1,4 @@
-#include "vexa/core/defs.hpp"
+#include "vexa/core/config.hpp"
 
 // forward decl
 struct SDL_Renderer;
@@ -31,7 +31,7 @@ void fill_triangle(void* renderer_ptr, fp32 ax, fp32 ay, fp32 bx, fp32 by, fp32 
 void line_triangle_rgba32(void* renderer_ptr, fp32 a, fp32 b, fp32 c);
 //
 template<usize N> inline void fill_N_triangle_rgba32(
-    void*renderer_ptr, fp32 (&a)[N], fp32 (&b)[N], fp32 (&c)[N]
+    void* renderer_ptr, fp32 (&a)[N], fp32 (&b)[N], fp32 (&c)[N]
 );
 //
 template<usize N> inline void line_N_triangle_rgba32(

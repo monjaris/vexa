@@ -1,5 +1,5 @@
 #pragma once
-#include "defs.hpp"
+#include "config.hpp"
 VX_NAMESPACE_BEGIN(vexa)
 inline VX_NAMESPACE_BEGIN(colors)
 

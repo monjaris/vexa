@@ -1,5 +1,5 @@
 #pragma once
-#include "core/defs.hpp"
+#include "core/config.hpp"
 VX_NAMESPACE_BEGIN(vexa::time)
 
 

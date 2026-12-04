@@ -1,7 +1,7 @@
 #pragma once
 #include <string>
 #include <tinyfmt/tfmt.hpp>
-#include "defs.hpp"
+#include "config.hpp"
 #include "memory.hpp"
 VX_NAMESPACE_BEGIN(vexa::log)
 

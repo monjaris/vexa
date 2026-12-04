@@ -1,5 +1,5 @@
 #pragma once
-#include "defs.hpp"
+#include "config.hpp"
 #include "memory.hpp"
 VX_NAMESPACE_BEGIN(vexa)
 

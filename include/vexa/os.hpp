@@ -1,6 +1,6 @@
 #pragma once
-#include "vexa/core/defs.hpp"
-#include "vexa/core/StrBuf.hpp"
+#include "core/config.hpp"
+#include "core/StrBuf.hpp"
 #include <climits>
 VX_NAMESPACE_BEGIN(vexa::os)
 
