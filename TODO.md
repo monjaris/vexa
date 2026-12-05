@@ -2,6 +2,8 @@
 
 - Angle::{clamp, normalize} are currently broken, FIX THEM
 
+- there is no way to utilize Window::Trait
+
 - replace if-null checks with IS_NULL() private macro
 
 - add rest rendering methods to Renderer
