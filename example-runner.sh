@@ -10,12 +10,13 @@ example=${1:-"--list"}
 if [ "$example" = "--list" ]; then
     printf "\033[32mAvailable examples to run:\033[0m\n"
 
-    for file in ./examples/*; do
-        basename "$file" .cpp
+    for dir in ./examples/*; do
+        [ -f "$dir" ] && continue
+
+        echo " ${dir#./examples/}"
     done
 
     exit
 fi
 
-xmake run "$example" || \
-echo "Example '$1' does not exist!"
+xmake run "$example" || echo "Example '$1' does not exist!"
