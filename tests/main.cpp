@@ -10,7 +10,7 @@ std::filesystem::path findProjectRoot()
     std::filesystem::path current = os::execPath().cstr();
 
     while (!current.empty()) {
-        if (std::filesystem::exists(current / ".clangd")) {
+        if (std::filesystem::exists(current / "xmake.lua")) {
             return current;
         }
 
