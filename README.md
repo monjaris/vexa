@@ -34,15 +34,14 @@ git clone https://github.com/monjaris/vexa.git --depth=1 && cd ./vexa
 | \--lib     | choose library kind   | **shared**(*default*), **static**  |
 | \--system  | system libraries      | **true**, **false**(*default*)     |
 
-
 ```bash
 # --system being enabled will make build faster but dependents must exists on system.
 xmake config  --lib=shared --system=true  # default behaviour
 ```
 
-And finish with:
+Then finish with:
 ```bash
-xmake
+xmake -y vexa
 
 # run a fun example :)
 ./example-runner.sh snake
