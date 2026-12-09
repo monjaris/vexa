@@ -40,12 +40,12 @@ git clone https://github.com/monjaris/vexa.git --depth=1 && cd ./vexa
 xmake config  --lib=shared --system=true  # default behaviour
 ```
 
-Use the build script to hand control to xmake
+And finish with:
 ```bash
-./build.sh dev          # debug
-./build.sh              # release
+xmake
 
-./example-runner.sh snake  # run a fun example :)
+# run a fun example :)
+./example-runner.sh snake
 ```
 
 SDL3 and its satellite libraries are built and statically linked into vexa.
