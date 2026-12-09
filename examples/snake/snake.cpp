@@ -9,6 +9,7 @@
 #include <cstddef>
 #include <deque>
 #include <algorithm>
+#include <filesystem>
 #include <iterator>
 #include <random>
 #include <string>
@@ -30,6 +31,27 @@ constexpr float cell_width = (float)WINDOW_W / BOARD_W;
 constexpr float cell_height = (float)WINDOW_H / BOARD_H;
 
 constexpr ColorF32 HEAD_COLOR{0.5f, 1.0f, 0.0f};
+
+// copy pasted from tests/main.cpp
+std::filesystem::path findProjectRoot() {
+    std::filesystem::path current = os::execPath().cstr();
+
+    while (!current.empty()) {
+        if (std::filesystem::exists(current / "xmake.lua")) {
+            return current;
+        }
+
+        const std::filesystem::path parent = current.parent_path();
+
+        if (parent == current) {
+            break;
+        }
+
+        current = parent;
+    }
+
+    return {};
+}
 
 Vec2 text_center(const Font& font, const char* text, int32 offset_y = 0) {
     auto measured = font.measure(text);
@@ -197,8 +219,9 @@ class GameOverlay {
 
 public:
     void Init() {
-        font = Font::Load("/usr/share/fonts/TTF/DejaVuSans.ttf",
-                          32); // TODO: add a font to examples dir?
+        auto font_path = findProjectRoot().append("examples/snake/LiberationSans-Regular.ttf");
+        font = Font::Load(font_path.c_str(),
+                          32);
     }
 
     void Draw(Renderer& gfx, GameState state, GameOverReason reason, std::size_t snake_length) {
