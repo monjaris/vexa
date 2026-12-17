@@ -87,5 +87,15 @@ target("font")  add_files("tests/font.cpp")  add_deps("vexa")
 target("time")  add_files("tests/time.cpp")  add_deps("vexa")
 target("image")  add_files("tests/image.cpp")  add_deps("vexa")
 
+
 --- EXAMPLES
 includes("examples.lua")
+
+---@diagnostic disable-next-line
+for _, name in ipairs(examples) do
+    target(name)
+    set_kind("binary")
+    add_files("examples/".. name .. "/" .. name ..".cpp")
+    add_deps("vexa")
+    target_end()
+end
