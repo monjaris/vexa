@@ -199,7 +199,7 @@ class GameOverlay {
 
 public:
     void Init() {
-        font = Font::Load("examples/snake/LiberationSans-Regular.ttf", 32);
+        font = Font::Load(nullptr, 32);
     }
 
     void Draw(Renderer& gfx, GameState state, GameOverReason reason, std::size_t snake_length) {
