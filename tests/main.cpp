@@ -5,27 +5,6 @@
 using namespace vexa;
 
 
-std::filesystem::path findProjectRoot()
-{
-    std::filesystem::path current = os::execPath().cstr();
-
-    while (!current.empty()) {
-        if (std::filesystem::exists(current / "xmake.lua")) {
-            return current;
-        }
-
-        const std::filesystem::path parent = current.parent_path();
-
-        if (parent == current) {
-            break;
-        }
-
-        current = parent;
-    }
-
-    return {};
-}
-
 
 int main()
 {
@@ -35,8 +14,7 @@ int main()
     Renderer& gfx = window.renderer();
     gfx.setMode(Renderer::STRETCH);
 
-    std::string asset_path = findProjectRoot().string() + "/tests/assets/gd.png";
-    Image image = Image::Load(asset_path.c_str());
+    Image image = Image::Load("tests/assets/gd.png");
     image.resize(image.size().scale(0.6));
     image.rotate(Angle::Deg(60));
     Texture texture = gfx.createTexture(std::move(image));
@@ -45,13 +23,13 @@ int main()
     log::setEnabled(false);
     {
         if (!texture.exists()) {
-            tfmt::println("The texture is loaded from relative path, inspect the source code");
+            log::print("The texture is loaded from relative path, inspect the source code");
             ::exit(1);
         }
 
         font = Font::Load("/usr/share/fonts/TTF/JetBrainsMonoNerdFontMono-Italic.ttf", 32);
         if (!font.exists()) {
-            tfmt::println("Change the hardcoded font from source code, your system doesnt have it");
+            log::print("Change the hardcoded font from source code, your system doesnt have it");
             ::exit(1);
         }
     }

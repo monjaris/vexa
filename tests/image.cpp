@@ -23,28 +23,6 @@ void check(bool condition, const char* what) {
 }
 
 
-std::filesystem::path findProjectRoot()
-{
-    std::filesystem::path current = os::execPath().cstr();
-
-    while (!current.empty()) {
-        if (std::filesystem::exists(current / "xmake.lua")) {
-            return current;
-        }
-
-        const std::filesystem::path parent = current.parent_path();
-
-        if (parent == current) {
-            break;
-        }
-
-        current = parent;
-    }
-
-    return {};
-}
-
-
 } // namespace
 
 
@@ -60,9 +38,7 @@ int main()
     auto& gfx = window.renderer();
     gfx.setMode(Renderer::STRETCH);
 
-    std::filesystem::path root = findProjectRoot();
-    if (root.empty()) root = std::filesystem::current_path();
-    const std::string asset_path = (root / "tests" / "assets" / "gd.png").string();
+    const std::string asset_path = "tests/assets/gd.png";
 
     // test operations on image
     Image image = Image::Load(asset_path.c_str());

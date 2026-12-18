@@ -1,6 +1,5 @@
 --- SETUP
 local VX_VERSION = "0.5.0"
-
 set_project("vexa")
 set_version(VX_VERSION)
 
@@ -79,13 +78,19 @@ target("vexa")
 
 
 --- TESTS
-target("game")  add_files("tests/game.cpp")  add_deps("vexa")
-target("main")  add_files("tests/main.cpp")  add_deps("vexa")
-target("bench")  add_files("tests/bench.cpp")  add_deps("vexa")
-target("sdl")  add_files("tests/sdl3.cpp")  add_deps("vexa")  add_packages("libsdl3")
-target("font")  add_files("tests/font.cpp")  add_deps("vexa")
-target("time")  add_files("tests/time.cpp")  add_deps("vexa")
-target("image")  add_files("tests/image.cpp")  add_deps("vexa")
+test_targets = {
+    "game", "main", "bench", "font", "time", "image"
+}
+
+for _, name in ipairs(test_targets) do
+    target(name)
+    set_kind("binary")
+    add_files("tests/".. name ..".cpp")
+    add_deps("vexa")
+    set_rundir("$(projectdir)/")
+    target_end()
+end
+
 
 
 --- EXAMPLES
@@ -97,5 +102,6 @@ for _, name in ipairs(examples) do
     set_kind("binary")
     add_files("examples/".. name .. "/" .. name ..".cpp")
     add_deps("vexa")
+    set_rundir("$(projectdir)/")
     target_end()
 end
