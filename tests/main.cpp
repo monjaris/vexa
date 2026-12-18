@@ -10,7 +10,11 @@ int main()
 {
     vexa::initVX(Subsys::VIDEO | Subsys::FONT);
 
-    Window window = Window{}.setSize({1280, 720}).setRenderer({}).setResizable().create();
+    Window::Cfg window_cfg;
+    window_cfg.size = {1280, 720};
+    window_cfg.is_resizable = true;
+
+    Window window = Window(window_cfg).setRenderer({}).create();
     Renderer& gfx = window.renderer();
     gfx.setMode(Renderer::STRETCH);
 
@@ -18,39 +22,20 @@ int main()
     image.resize(image.size().scale(0.6));
     image.rotate(Angle::Deg(60));
     Texture texture = gfx.createTexture(std::move(image));
-    Font font;
 
-    log::setEnabled(false);
-    {
-        if (!texture.exists()) {
-            log::print("The texture is loaded from relative path, inspect the source code");
-            ::exit(1);
-        }
-
-        font = Font::Load("/usr/share/fonts/TTF/JetBrainsMonoNerdFontMono-Italic.ttf", 32);
-        if (!font.exists()) {
-            log::print("Change the hardcoded font from source code, your system doesnt have it");
-            ::exit(1);
-        }
-    }
-    log::setEnabled(true);
+    // loads vexa's default embedded font (ttf-opensans)
+    Font vx_font = Font::Load(nullptr, 48);
 
 
     bool running = true;
     while(running)
     {
-        static auto result = 0;
-
         while (auto event = Event::Poll()) {
             switch (event->type()) {
                 case Event::QUIT: { running = false; break; }
 
                 case Event::KEY_DOWN: {
                     if (event->kb().key == Key::ESC) { running = false; }
-
-                    if (event->kb().key == Key::SPACE) {
-                        result = rng::random<int32>(1, 19);
-                    }
 
                     break;
                 }
@@ -61,27 +46,26 @@ int main()
 
         gfx.start(Color::BLACK);
 
-        gfx.drawText(
-            font, tfmt::format("{}", result),
-            {500.f, 500.f}, Color::YELLOW
-        );
+        // draw geometry dash texture
+        gfx.drawTexture(texture, {140, 150});
 
-        gfx.drawTexture(texture, {100, 100});
+        // draw a filled triangle, rectangle and circle
+        gfx.triangleFill(Triangle{{761, 80}, {686, 230}, {836, 230}}, Color::RED);
+        gfx.rectFill(Rect{{868, 80}, {150, 150}}, Color::BLUE);
+        gfx.circleFill(Circle{{1125, 155}, 75}, Color::YELLOW, Circle::CRISP);
 
-        const auto [win_w, win_h] = window.size();
+        {
+            const char* text = "Hello, Vexa!";
 
+            Vec2 text_pos = {
+                (window_cfg.size->toVec2().scale(0.5) - vx_font.measure(text).toVec2().scale(0.5))
+                .scaleY(1.5)
+            };
 
-        const char* text = "Hello, World!";
-
-        const Vec2 text_pos = {
-            win_w/2.f - font.size()*strLen("Hello, World!")/3,
-            static_cast<fp32>(win_h) * 0.8f
-        };
-
-        gfx.drawText(font, text, text_pos, Color::MAGENTA);
-
-
-        gfx.circleFill(Circle{{600, 400}, 100}, Color::RED, Circle::NORMAL);
+            gfx.drawText(
+                vx_font, text, move(text_pos), Color::WHITE
+            );
+        }
 
         gfx.finish();
         time::sleep(time::Millis{16.6});
