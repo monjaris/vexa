@@ -269,7 +269,10 @@ int main()
         while (auto event = Event::Poll()) {
             switch (event->type())
             {
-                case Event::QUIT: { running = false; break; }
+                VX_CASE_OR(Event::QUIT, Event::KEY_DOWN): {
+                    running = false;
+                    break;
+                }
 
                 case Event::MOUSE_BUTTON_DOWN: {
                     auto mouse = event->mouse().button;
@@ -300,6 +303,8 @@ int main()
                             unflagCell(board, col, row);
                         }
                     }
+
+                    break;
                 }
 
                 default: { break; }
