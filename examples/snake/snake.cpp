@@ -237,8 +237,8 @@ public:
         auto keys = "Press R to restart, ESC to quit";
         auto keys_pos = text_center(font, keys, line_step);
 
-        gfx.drawText(font, header, header_pos, Color::WHITE);
-        gfx.drawText(font, score, score_pos, Color::WHITE);
+        gfx.drawText(font, header.c_str(), header_pos, Color::WHITE);
+        gfx.drawText(font, score.c_str(), score_pos, Color::WHITE);
         gfx.drawText(font, keys, keys_pos, Color::WHITE);
     }
 };

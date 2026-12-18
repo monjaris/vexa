@@ -216,6 +216,7 @@ void This::drawTexture(const Texture& texture, Vec2 pos)
 
     SDL_RenderTexture(impl->m_renderer, sdl_texture, nullptr, &dest);
 }
+
 // overload
 void This::drawTexture(const Texture& texture, Vec2 pos, Color color)
 {
@@ -223,6 +224,7 @@ void This::drawTexture(const Texture& texture, Vec2 pos, Color color)
     SDL_SetTextureAlphaMod(VX_CAST<SDL_Texture*>(texture.m.texture), color.a);
     drawTexture(texture, pos);
 }
+
 // overload again
 void This::drawTexture(const Texture& texture, Rect src, Rect dest)
 {
@@ -235,6 +237,7 @@ void This::drawTexture(const Texture& texture, Rect src, Rect dest)
         dest.isEmpty()? nullptr : &dest_rect
     );
 }
+
 // and again
 void This::drawTexture(
     const Texture& texture, Rect src, Rect dest, Color color
@@ -246,19 +249,12 @@ void This::drawTexture(
 
 
 
-
 // render font with text
 void This::drawText(Font& font, const char* text, Vec2 pos, Color color, Color bg) {
     Image image = font.createImage(text, bg, color);
     Texture texture = createTexture(std::move(image));
     drawTexture(texture, pos);
 }
-// overload
-void This::drawText(Font& font, std::string text, Vec2 pos, Color color, Color bg) {
-    this->drawText(font, text.c_str(), pos, color, bg);
-}
-
-
 
 
 //  SHAPE RENDERING METHODS //
