@@ -4,6 +4,8 @@
 # Build
 /.xmake/
 /build/
+/.cache
+/.clice
 
 # Binaries
 /*.so
