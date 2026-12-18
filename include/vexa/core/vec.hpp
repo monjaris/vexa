@@ -98,6 +98,7 @@ struct VX_NODISCARD Vec2i
     constexpr Vec2i& operator+= (const Vec2i& other) {
         *this = VecAdd(*this, other);  return *this;
     }
+
     constexpr Vec2i& operator-= (const Vec2i& other) {
         *this = VecSub(*this, other);  return *this;
     }
@@ -109,6 +110,10 @@ struct VX_NODISCARD Vec2i
     constexpr Vec2i& scale(fp32  ratio) { return *this = VecScale(*this, ratio); }
     constexpr Vec2i& scaleX(fp32 ratio) { x *= ratio;  return *this; }
     constexpr Vec2i& scaleY(fp32 ratio) { y *= ratio;  return *this; }
+
+    constexpr Vec2 toVec2() {
+        return {VX_CAST<fp32>(x), VX_CAST<fp32>(y)};
+    }
 };
 
 
@@ -141,6 +146,10 @@ struct VX_NODISCARD Vec2u
     constexpr Vec2u& scale(fp32  ratio) { return *this = VecScale(*this, ratio); }
     constexpr Vec2u& scaleX(fp32 ratio) { x *= ratio;  return *this; }
     constexpr Vec2u& scaleY(fp32 ratio) { y *= ratio;  return *this; }
+
+    constexpr Vec2 toVec2() {
+        return {VX_CAST<fp32>(x), VX_CAST<fp32>(y)};
+    }
 };
 
 
