@@ -23,10 +23,6 @@ class VX_NODISCARD Font
     static inline bool m_context_init = false;
 
 
-    static bool M_InitSystem();
-    static void M_QuitSystem();
-
-
     static constexpr const char* MSG_LOAD_FAIL = {
         "Failed to load font from path: "
     };
@@ -39,6 +35,11 @@ class VX_NODISCARD Font
         "FONT subsystem(Subsys::FONT) is not initialized"
     };
 
+    static bool M_InitSystem();
+    static void M_QuitSystem();
+
+    static void M_Unload(RefMut<Font> font);
+
 public:
     // ctor
     Font();
@@ -50,7 +51,7 @@ public:
     Font& operator= (const Font&) = delete;
 
     static Font Load(const char* path, usize load_size);
-    static void Unload(RefMut<Font> font);
+    static Font Load(nullptr_t, usize load_size);
 
     Image createImage(const char* text, Color bg, Color fg);
     bool exists() const;

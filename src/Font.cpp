@@ -2,6 +2,7 @@
 #include "vexa/Font.hpp"
 #include "vexa/core/log.hpp"
 #include "vexa/core/utils.hpp"
+#include "embed/opensans-regular.hpp"
 VX_NAMESPACE_BEGIN(vexa)
 
 #define EXTERN_CAST($OBJ) (static_cast<TTF_Font*>($OBJ))
@@ -35,9 +36,10 @@ void This::M_QuitSystem() {
 
 This::Font() = default;
 
+
 This::~Font() {
     if (m.is_loaded) {
-        Unload(RefMut{*this});
+        M_Unload(RefMut{*this});
     }
 }
 
@@ -47,6 +49,7 @@ This::Font(Font&& other)
     m = std::move(other.m);
     other.m = {};
 }
+
 
 Font& This::operator= (Font&& other) {
     if (this != address(other)) {
@@ -78,7 +81,37 @@ Font This::Load(const char* path, usize load_size) {
     return build;
 }
 
-void This::Unload(RefMut<Font> font) {
+
+Font This::Load(nullptr_t, usize load_size) {
+    if (!This::m_context_init) {
+        log::error(FN"{}", __func__, This::MSG_CONTEXT_UNINITED);
+    }
+
+    SDL_IOStream* font_stream = SDL_IOFromConstMem(
+        vexa_open_sans_regular, sizeof(vexa_open_sans_regular)
+    );
+
+    if IS_NULL(font_stream) {
+        log::error(FN"{}", __func__, "Failed to acquire default font");
+    }
+
+
+    Font build;
+
+    if IS_NULL(build.m.font_handle = TTF_OpenFontIO(font_stream, false, load_size)) {
+        log::error(FN"{}", __func__, "Failed to load default font to memory");
+    }
+
+    build.m.is_loaded = true;
+    build.m.id = M_id_counter;
+    build.m.path = "<vexa-default-font>";
+    build.m.size = load_size;
+
+    return build;
+}
+
+
+void This::M_Unload(RefMut<Font> font) {
     TTF_CloseFont(EXTERN_CAST(font.get().m.font_handle));
     font->m = {};
 }

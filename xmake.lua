@@ -61,6 +61,7 @@ target("vexa")
     set_kind(get_config("lib"))
     set_languages("c++23")
     add_defines('VX_VERSION="'..VX_VERSION..'"', {public = true})
+    add_includedirs("resources/")
 
     add_files("src/*.cpp")
     add_files("src/renderer_backend/sdl/gfx.cpp")

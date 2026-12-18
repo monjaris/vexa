@@ -10,8 +10,6 @@
 
 - use TTF_TextEngine instead of sdl side font/text allocation
 
-- add default font to the framework
-
 - add fmt() methods for Rect, Vec2, Vec2i, Vec2u, Triangle, Circle etc.
 
 - add Renderer::drawTexture() overload to be able to draw textures with specific rotation
