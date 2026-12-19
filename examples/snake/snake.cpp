@@ -77,8 +77,10 @@ public:
         for (std::size_t i = 0; i < self.size(); ++i) {
             const auto& cell = self[i];
 
-            gfx.rectFill(Rect{cell.x * cell_width, cell.y * cell_height, cell_width, cell_height},
-                         i == 0 ? HEAD_COLOR : ColorF32::GREEN);
+            gfx.rectFill(
+                Rect{cell.x * cell_width, cell.y * cell_height, cell_width, cell_height},
+                i == 0 ? HEAD_COLOR : ColorF32::GREEN
+            );
         }
     }
 
